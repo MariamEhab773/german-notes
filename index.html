@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>German Grammar Notebook — Personal Study Guide</title>
+  <title>German Grammar &amp; Vocabulary Notebook</title>
   <style>
     :root {
       --bg: #f6f8fa;
@@ -21,12 +21,19 @@
       --dat-bg: #e0f2fe;
       --dat-text: #075985;
       --dat-border: #bae6fd;
+      --gen-bg: #f3e8ff;
+      --gen-text: #6b21a8;
+      --gen-border: #d8b4fe;
       --sheet-bg: #dcfce7;
       --sheet-text: #166534;
       --sheet-border: #bbf7d0;
       --der-bg: #dbeafe; --der-text: #1e40af;
       --die-bg: #fce7f3; --die-text: #9d174d;
       --das-bg: #dcfce7; --das-text: #166534;
+      --pl-bg: #f3e8ff; --pl-text: #6b21a8;
+      --verb-bg: #ede9fe; --verb-text: #5b21b6; --verb-border: #ddd6fe;
+      --noun-bg: #e0f2fe; --noun-text: #075985; --noun-border: #bae6fd;
+      --adj-bg: #ffedd5; --adj-text: #9a3412; --adj-border: #fed7aa;
       --radius: 10px;
       --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
     }
@@ -43,7 +50,7 @@
 
     .app-layout {
       display: grid;
-      grid-template-columns: 270px 1fr;
+      grid-template-columns: 280px 1fr;
       min-height: 100vh;
     }
 
@@ -51,7 +58,7 @@
     aside.sidebar {
       background: #0f172a;
       color: #f8fafc;
-      padding: 1.75rem 1.25rem;
+      padding: 1.6rem 1.2rem;
       display: flex;
       flex-direction: column;
       position: sticky;
@@ -61,8 +68,8 @@
     }
 
     .brand {
-      padding-bottom: 1.25rem;
-      margin-bottom: 1.25rem;
+      padding-bottom: 1.1rem;
+      margin-bottom: 0.9rem;
       border-bottom: 1px solid rgba(255, 255, 255, 0.12);
     }
 
@@ -76,23 +83,23 @@
     .brand p {
       font-size: 0.82rem;
       color: #94a3b8;
-      margin-top: 0.25rem;
+      margin-top: 0.2rem;
     }
 
     .nav-label {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: #64748b;
-      font-weight: 600;
-      margin: 1rem 0 0.5rem 0.5rem;
+      font-weight: 700;
+      margin: 0.95rem 0 0.4rem 0.5rem;
     }
 
     .nav-list {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 0.35rem;
+      gap: 0.3rem;
     }
 
     .nav-btn {
@@ -101,15 +108,15 @@
       background: transparent;
       border: 1px solid transparent;
       color: #cbd5e1;
-      padding: 0.7rem 0.85rem;
+      padding: 0.62rem 0.8rem;
       border-radius: 8px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 500;
       cursor: pointer;
       transition: all 0.15s;
       display: flex;
       flex-direction: column;
-      gap: 0.15rem;
+      gap: 0.12rem;
     }
 
     .nav-btn:hover {
@@ -124,14 +131,14 @@
     }
 
     .nav-btn small {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       opacity: 0.8;
       font-weight: 400;
     }
 
     .sidebar-footer {
       margin-top: auto;
-      padding-top: 1.25rem;
+      padding-top: 1.1rem;
       border-top: 1px solid rgba(255, 255, 255, 0.12);
       font-size: 0.78rem;
       color: #94a3b8;
@@ -139,7 +146,7 @@
 
     .sidebar-footer button {
       width: 100%;
-      margin-top: 0.65rem;
+      margin-top: 0.6rem;
       padding: 0.55rem 0.8rem;
       background: rgba(255, 255, 255, 0.1);
       color: #fff;
@@ -160,13 +167,8 @@
       width: 100%;
     }
 
-    .topic-panel {
-      display: none;
-    }
-
-    .topic-panel.active {
-      display: block;
-    }
+    .topic-panel { display: none; }
+    .topic-panel.active { display: block; }
 
     .panel-header {
       background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);
@@ -177,6 +179,18 @@
       box-shadow: 0 6px 16px rgba(15, 23, 42, 0.1);
     }
 
+    .panel-header.vocab-header {
+      background: linear-gradient(135deg, #064e3b 0%, #0f766e 100%);
+    }
+
+    .panel-header.ch22-header {
+      background: linear-gradient(135deg, #14532d 0%, #166534 100%);
+    }
+
+    .panel-header.genitiv-header {
+      background: linear-gradient(135deg, #3b0764 0%, #6b21a8 100%);
+    }
+
     .panel-header h2 {
       font-size: 1.65rem;
       font-weight: 700;
@@ -184,9 +198,9 @@
     }
 
     .panel-header p {
-      color: #cbd5e1;
+      color: #e2e8f0;
       font-size: 0.95rem;
-      max-width: 740px;
+      max-width: 760px;
     }
 
     .stats-row {
@@ -197,8 +211,8 @@
     }
 
     .stat-pill {
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       padding: 0.3rem 0.8rem;
       border-radius: 999px;
       font-size: 0.83rem;
@@ -214,13 +228,10 @@
       box-shadow: var(--shadow);
     }
 
-    .card-akk {
-      border-top: 4px solid #d97706;
-    }
-
-    .card-dat {
-      border-top: 4px solid #0284c7;
-    }
+    .card-akk { border-top: 4px solid #d97706; }
+    .card-dat { border-top: 4px solid #0284c7; }
+    .card-gen { border-top: 4px solid #7e22ce; }
+    .card-green { border-top: 4px solid #16a34a; }
 
     .card h3 {
       font-size: 1.1rem;
@@ -238,9 +249,21 @@
       margin-top: 0.5rem;
     }
 
-    .card li {
-      margin-bottom: 0.45rem;
+    .card li { margin-bottom: 0.45rem; }
+
+    .formula-box {
+      background: #0f172a;
+      color: #f8fafc;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.92rem;
+      padding: 0.9rem 1.2rem;
+      border-radius: 8px;
+      margin: 0.85rem 0;
+      overflow-x: auto;
     }
+
+    .formula-box span.f-hl { color: #93c5fd; font-weight: 700; }
+    .formula-box span.f-end { color: #86efac; font-weight: 700; }
 
     .callout {
       background: var(--primary-soft);
@@ -260,6 +283,16 @@
       margin: 1rem 0;
       font-size: 0.92rem;
       color: #78350f;
+    }
+
+    .callout-gen {
+      background: #faf5ff;
+      border-left: 4px solid #7e22ce;
+      padding: 1rem 1.25rem;
+      border-radius: 8px;
+      margin: 1rem 0;
+      font-size: 0.92rem;
+      color: #581c87;
     }
 
     .grid-2 {
@@ -283,23 +316,9 @@
       border-radius: 999px;
     }
 
-    .prep-akk {
-      background: var(--akk-bg);
-      color: var(--akk-text);
-      border: 1px solid var(--akk-border);
-    }
-
-    .prep-dat {
-      background: var(--dat-bg);
-      color: var(--dat-text);
-      border: 1px solid var(--dat-border);
-    }
-
-    .prep-wechsel {
-      background: #f3e8ff;
-      color: #6b21a8;
-      border: 1px solid #d8b4fe;
-    }
+    .prep-akk { background: var(--akk-bg); color: var(--akk-text); border: 1px solid var(--akk-border); }
+    .prep-dat { background: var(--dat-bg); color: var(--dat-text); border: 1px solid var(--dat-border); }
+    .prep-wechsel { background: var(--gen-bg); color: var(--gen-text); border: 1px solid var(--gen-border); }
 
     /* Tables */
     .table-wrap {
@@ -343,7 +362,7 @@
       vertical-align: top;
     }
 
-    /* Verb Table Controls */
+    /* Table Controls */
     .controls {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -384,7 +403,7 @@
       align-items: center;
     }
 
-    .filter-btn {
+    .filter-btn, .vocab-filter-btn {
       padding: 0.48rem 0.8rem;
       border: 1px solid var(--border);
       background: var(--surface);
@@ -395,8 +414,9 @@
       cursor: pointer;
     }
 
-    .filter-btn:hover { background: var(--surface-subtle); }
+    .filter-btn:hover, .vocab-filter-btn:hover { background: var(--surface-subtle); }
     .filter-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .vocab-filter-btn.active { background: #0f766e; color: #fff; border-color: #0f766e; }
 
     select.prep-select {
       padding: 0.48rem 0.7rem;
@@ -415,10 +435,22 @@
 
     /* Badges */
     .verb-cell { font-weight: 700; color: #0f172a; white-space: nowrap; }
+    .word-meta {
+      display: block;
+      margin-top: 0.2rem;
+      font-size: 0.78rem;
+      font-weight: 400;
+      color: var(--text-muted);
+    }
     .sheet-badge {
       display: inline-block; margin-top: 0.3rem; font-size: 0.71rem; font-weight: 600;
       padding: 0.14rem 0.5rem; border-radius: 999px;
       background: var(--sheet-bg); color: var(--sheet-text); border: 1px solid var(--sheet-border);
+    }
+    .topic-tag {
+      display: inline-block; margin-top: 0.25rem; font-size: 0.71rem; font-weight: 500;
+      padding: 0.12rem 0.48rem; border-radius: 999px;
+      background: var(--surface-subtle); color: var(--text-muted); border: 1px solid var(--border);
     }
     .case-badge {
       display: inline-block; font-size: 0.78rem; font-weight: 600;
@@ -426,27 +458,25 @@
     }
     .case-akk { background: var(--akk-bg); color: var(--akk-text); border: 1px solid var(--akk-border); }
     .case-dat { background: var(--dat-bg); color: var(--dat-text); border: 1px solid var(--dat-border); }
+    .case-gen { background: var(--gen-bg); color: var(--gen-text); border: 1px solid var(--gen-border); }
 
-    .art { display: inline-block; padding: 0.1rem 0.45rem; border-radius: 5px; font-weight: 600; font-size: 0.85rem; }
+    .type-badge {
+      display: inline-block; font-size: 0.76rem; font-weight: 600;
+      padding: 0.18rem 0.55rem; border-radius: 6px; white-space: nowrap;
+    }
+    .type-noun { background: var(--noun-bg); color: var(--noun-text); border: 1px solid var(--noun-border); }
+    .type-verb { background: var(--verb-bg); color: var(--verb-text); border: 1px solid var(--verb-border); }
+    .type-adj { background: var(--adj-bg); color: var(--adj-text); border: 1px solid var(--adj-border); }
+
+    .art { display: inline-block; padding: 0.08rem 0.42rem; border-radius: 5px; font-weight: 600; font-size: 0.83rem; margin-right: 0.25rem; }
     .art-der { background: var(--der-bg); color: var(--der-text); }
     .art-die { background: var(--die-bg); color: var(--die-text); }
     .art-das { background: var(--das-bg); color: var(--das-text); }
+    .art-pl { background: var(--pl-bg); color: var(--pl-text); }
 
-    .changed {
-      font-weight: 700;
-      color: #b45309;
-      background: #fef3c7;
-      padding: 0.1rem 0.35rem;
-      border-radius: 4px;
-    }
-
-    .changed-dat {
-      font-weight: 700;
-      color: #0369a1;
-      background: #e0f2fe;
-      padding: 0.1rem 0.35rem;
-      border-radius: 4px;
-    }
+    .changed { font-weight: 700; color: #b45309; background: #fef3c7; padding: 0.1rem 0.35rem; border-radius: 4px; }
+    .changed-dat { font-weight: 700; color: #0369a1; background: #e0f2fe; padding: 0.1rem 0.35rem; border-radius: 4px; }
+    .changed-gen { font-weight: 700; color: #6b21a8; background: #f3e8ff; padding: 0.1rem 0.35rem; border-radius: 4px; }
 
     .dawo-cell {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -489,14 +519,46 @@
   <div class="app-layout">
     <aside class="sidebar">
       <div class="brand">
-        <h1>Deutsch Grammatik</h1>
-        <p>Personal Grammar Notebook</p>
+        <h1>Deutsch Notizen</h1>
+        <p>B1 Grammar &amp; Vocabulary Notebook</p>
       </div>
+
+      <div class="nav-label">Vocabulary</div>
+      <ul class="nav-list">
+        <li>
+          <button class="nav-btn" data-target="panel-vocab">
+            <span>Wortschatz (Vocab Bank)</span>
+            <small>147 words · Ch. 22 &amp; Lesson 1</small>
+          </button>
+        </li>
+      </ul>
+
+      <div class="nav-label">Ch. 22 — Konsum &amp; Umwelt</div>
+      <ul class="nav-list">
+        <li>
+          <button class="nav-btn active" data-target="panel-passiv">
+            <span>Passiv (Präsens, Präteritum, Modal)</span>
+            <small>werden, von + Dativ, Infinitiv Passiv</small>
+          </button>
+        </li>
+        <li>
+          <button class="nav-btn" data-target="panel-genitiv">
+            <span>Genitiv</span>
+            <small>Articles, -s / -es endings, von + Dat.</small>
+          </button>
+        </li>
+        <li>
+          <button class="nav-btn" data-target="panel-ch22-speaking">
+            <span>Vorschläge &amp; Aussprache</span>
+            <small>Planning phrases &amp; Auslautverhärtung</small>
+          </button>
+        </li>
+      </ul>
 
       <div class="nav-label">Core Foundations</div>
       <ul class="nav-list">
         <li>
-          <button class="nav-btn active" data-target="panel-cases">
+          <button class="nav-btn" data-target="panel-cases">
             <span>Akkusativ vs. Dativ</span>
             <small>When to use each, prepositions &amp; verbs</small>
           </button>
@@ -508,7 +570,7 @@
         <li>
           <button class="nav-btn" data-target="panel-verbs">
             <span>Verben mit Präpositionen</span>
-            <small>71 verbs + searchable table</small>
+            <small>73 verbs + searchable table</small>
           </button>
         </li>
         <li>
@@ -532,14 +594,483 @@
       </ul>
 
       <div class="sidebar-footer">
-        <div>5 Grammar Topics Loaded</div>
-        <button onclick="window.print()">Print All Lessons / PDF</button>
+        <div>8 Grammar Sections · 147 Vocab Items</div>
+        <button onclick="window.print()">Print All Notes / PDF</button>
       </div>
     </aside>
 
     <main class="content">
+      <!-- PANEL: CH 22 PASSIV -->
+      <section id="panel-passiv" class="topic-panel active">
+        <div class="panel-header ch22-header">
+          <h2>Passiv — Präsens, Präteritum &amp; Modalverben</h2>
+          <p>Chapter 22 (<em>Konsum und Umwelt – weniger ist mehr</em>): Focus on the action itself instead of who performs it, using the helper verb <strong>werden</strong>.</p>
+          <div class="stats-row">
+            <span class="stat-pill">Helper Verb: <strong>werden</strong></span>
+            <span class="stat-pill">Agent (Optional): <strong>von + Dativ</strong></span>
+            <span class="stat-pill">With Modal: <strong>Partizip II + werden</strong></span>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card card-green">
+            <h3>What Is the Passive Voice?</h3>
+            <ul>
+              <li>In an <strong>active sentence</strong>, the person doing the action (<em>der Agens</em>) is the focus:<br>
+                <em><strong>Man</strong> repariert im Repair Café fast alles.</em></li>
+              <li>In a <strong>passive sentence</strong>, the <strong>action itself</strong> (<em>die Handlung</em>) is in the foreground. You do not have to name the doer:<br>
+                <em>Im Repair Café <strong>wird</strong> fast alles <strong>repariert</strong>.</em></li>
+              <li><strong>Active &rarr; Passive shift:</strong> The Akkusativ object of the active sentence becomes the Nominativ subject:<br>
+                <em>Man nummeriert <strong>den Zettel</strong> (Akk.)</em> &rarr; <em><strong>Der Zettel</strong> (Nom.) wird nummeriert.</em></li>
+            </ul>
+          </div>
+
+          <div class="card card-green">
+            <h3>Adding the Doer (<em>der Agens</em>)</h3>
+            <p>If you want to specify <strong>who</strong> performs the action ("by ..."), use <strong>von + Dativ</strong>:</p>
+            <ul>
+              <li><em>Die Besucherinnen und Besucher werden <strong>von den Mitarbeitenden</strong> aufgerufen.</em><br>
+                <span class="example-en">The visitors are called by the staff.</span></li>
+              <li><em>Eure alten Sachen können <strong>von anderen</strong> noch getragen werden.</em><br>
+                <span class="example-en">Your old things can still be worn by others.</span></li>
+              <li><em>Von wem wird das repariert?</em><br>
+                <span class="example-en">By whom is that repaired?</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>1. Conjugation of <em>werden</em> (Präsens &amp; Präteritum)</h3>
+          <p>German forms the passive with <strong>werden</strong> (not <em>sein</em>). Watch the irregular forms in bold:</p>
+          <div class="grid-2" style="margin-top: 0.8rem; margin-bottom: 0;">
+            <div class="table-wrap" style="margin-bottom: 0;">
+              <table>
+                <thead>
+                  <tr><th>Pronoun</th><th>Präsens (is / are being...)</th><th>Pronoun</th><th>Präsens</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td class="verb-cell">ich</td><td>werde</td><td class="verb-cell">wir</td><td>werden</td></tr>
+                  <tr><td class="verb-cell">du</td><td><span class="changed">wirst</span></td><td class="verb-cell">ihr</td><td>werdet</td></tr>
+                  <tr><td class="verb-cell">er / sie / es</td><td><span class="changed">wird</span></td><td class="verb-cell">sie / Sie</td><td>werden</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="table-wrap" style="margin-bottom: 0;">
+              <table>
+                <thead>
+                  <tr><th>Pronoun</th><th>Präteritum (was / were being...)</th><th>Pronoun</th><th>Präteritum</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td class="verb-cell">ich</td><td>wurde</td><td class="verb-cell">wir</td><td>wurden</td></tr>
+                  <tr><td class="verb-cell">du</td><td>wurdest</td><td class="verb-cell">ihr</td><td>wurdet</td></tr>
+                  <tr><td class="verb-cell">er / sie / es</td><td><span class="changed-dat">wurde</span></td><td class="verb-cell">sie / Sie</td><td>wurden</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>2. Passiv Präsens und Präteritum (Without Modal Verbs)</h3>
+          <div class="formula-box">
+            Position 2: <span class="f-hl">werden (conjugated)</span> &nbsp;+&nbsp; Middle Field &nbsp;+&nbsp; Satzende: <span class="f-end">Partizip Perfekt</span>
+          </div>
+          <div class="table-wrap" style="margin-bottom: 0;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tense</th>
+                  <th>Position 1</th>
+                  <th>Position 2 (werden)</th>
+                  <th>Middle</th>
+                  <th>Satzende (Partizip II)</th>
+                  <th>Translation</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="case-badge case-akk">Präsens</span></td>
+                  <td>Im Repair Café</td>
+                  <td class="verb-cell">wird</td>
+                  <td>fast alles</td>
+                  <td class="verb-cell">repariert.</td>
+                  <td class="example-en">Almost everything is repaired at the Repair Café.</td>
+                </tr>
+                <tr>
+                  <td><span class="case-badge case-akk">Präsens</span></td>
+                  <td>Der Zettel</td>
+                  <td class="verb-cell">wird</td>
+                  <td>—</td>
+                  <td class="verb-cell">nummeriert.</td>
+                  <td class="example-en">The slip is numbered.</td>
+                </tr>
+                <tr>
+                  <td><span class="case-badge case-akk">Präsens (Pl.)</span></td>
+                  <td>Die Besucherinnen und Besucher</td>
+                  <td class="verb-cell">werden</td>
+                  <td>von den Mitarbeitenden</td>
+                  <td class="verb-cell">aufgerufen.</td>
+                  <td class="example-en">The visitors are called by the staff.</td>
+                </tr>
+                <tr>
+                  <td><span class="case-badge case-dat">Präteritum</span></td>
+                  <td>Der Netzstecker</td>
+                  <td class="verb-cell">wurde</td>
+                  <td>schon einmal</td>
+                  <td class="verb-cell">gewechselt.</td>
+                  <td class="example-en">The power plug was already replaced once.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>3. Passiv mit Modalverben (Präsens &amp; Präteritum)</h3>
+          <p>When using a modal verb (<em>können, müssen, dürfen, sollen, wollen</em>), the modal verb takes Position 2 and carries the tense &amp; subject conjugation. At the very end stands the <strong>Infinitiv Passiv</strong> (<code>Partizip II + werden</code>):</p>
+          <div class="formula-box">
+            Position 2: <span class="f-hl">Modalverb (conjugated)</span> &nbsp;+&nbsp; Middle Field &nbsp;+&nbsp; Satzende: <span class="f-end">Partizip Perfekt + werden</span>
+          </div>
+          <div class="table-wrap" style="margin-bottom: 0.9rem;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tense</th>
+                  <th>Position 1</th>
+                  <th>Position 2 (Modalverb)</th>
+                  <th>Middle</th>
+                  <th>Satzende (Infinitiv Passiv)</th>
+                  <th>Translation</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="case-badge case-akk">Präsens</span></td>
+                  <td>Gute Kleidung</td>
+                  <td class="verb-cell">kann</td>
+                  <td>viele Jahre</td>
+                  <td class="verb-cell">getragen werden.</td>
+                  <td class="example-en">Good clothing can be worn for many years.</td>
+                </tr>
+                <tr>
+                  <td><span class="case-badge case-akk">Präsens</span></td>
+                  <td>Eure alten Sachen</td>
+                  <td class="verb-cell">können</td>
+                  <td>von anderen noch</td>
+                  <td class="verb-cell">getragen werden.</td>
+                  <td class="example-en">Your old things can still be worn by others.</td>
+                </tr>
+                <tr>
+                  <td><span class="case-badge case-akk">Präsens</span></td>
+                  <td>Eure Jeans</td>
+                  <td class="verb-cell">muss</td>
+                  <td>nicht nach jedem Tragen in die Waschmaschine</td>
+                  <td class="verb-cell">gesteckt werden.</td>
+                  <td class="example-en">Your jeans don't have to be put in the washing machine after every wear.</td>
+                </tr>
+                <tr>
+                  <td><span class="case-badge case-dat">Präteritum</span></td>
+                  <td>Früher</td>
+                  <td class="verb-cell">mussten</td>
+                  <td>Kleidungsstücke oft chemisch</td>
+                  <td class="verb-cell">gereinigt werden.</td>
+                  <td class="example-en">In the past, garments often had to be dry-cleaned.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout-warn" style="margin-bottom: 0;">
+            <strong>Watch Out for Two Classic Traps:</strong><br>
+            1. <strong>Never conjugate <em>werden</em> with a modal verb</strong> — it always stays as plain <strong>werden</strong> at the very end (<em>kann getragen <strong>werden</strong></em>, never <em>kann getragen wird</em>).<br>
+            2. <strong>In subordinate clauses (<em>dass, weil, damit</em>):</strong> the conjugated verb jumps to the very end right after the other verbs:<br>
+            &bull; Without modal: <em>...damit es <strong>recycelt wird</strong>.</em><br>
+            &bull; With modal: <em>...damit sie nicht <strong>weggeworfen werden muss</strong>.</em>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL: CH 22 GENITIV -->
+      <section id="panel-genitiv" class="topic-panel">
+        <div class="panel-header genitiv-header">
+          <h2>Genitiv — Possession &amp; Belonging</h2>
+          <p>The fourth German case connects two nouns to express possession, ownership, or belonging (<em>Besitz / Zugehörigkeit</em>) — just like English <strong>"of"</strong> or <strong>"'s"</strong>.</p>
+          <div class="stats-row">
+            <span class="stat-pill">Question Word: <strong>Wessen?</strong> (Whose?)</span>
+            <span class="stat-pill">Mask. &amp; Neut.: <strong>des / eines + -(e)s</strong></span>
+            <span class="stat-pill">Fem. &amp; Plural: <strong>der / einer (no noun ending)</strong></span>
+          </div>
+        </div>
+
+        <div class="card card-gen">
+          <h3>1. Genitiv Endings Table (Articles &amp; Nouns)</h3>
+          <p><strong>Shortcut:</strong> There are only two patterns! <strong>Maskulinum &amp; Neutrum</strong> take <code>-es</code> on the article AND <code>-s / -es</code> on the noun. <strong>Femininum &amp; Plural</strong> take <code>-er</code> on the article and NO ending on the noun.</p>
+          <div class="table-wrap" style="margin-top: 0.85rem; margin-bottom: 0;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Gender / Number</th>
+                  <th>bestimmter Artikel (the)</th>
+                  <th>unbestimmter Artikel (a/an)</th>
+                  <th>Possessivartikel (his/her/my...)</th>
+                  <th>Noun Ending</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="verb-cell">Maskulinum <span class="art art-der">der</span></td>
+                  <td><span class="changed-gen">des</span> Preis<span class="changed-gen">es</span></td>
+                  <td><span class="changed-gen">eines</span> Preis<span class="changed-gen">es</span></td>
+                  <td><span class="changed-gen">seines / ihres</span> Preis<span class="changed-gen">es</span></td>
+                  <td><strong>+ -s / -es</strong></td>
+                </tr>
+                <tr>
+                  <td class="verb-cell">Neutrum <span class="art art-das">das</span></td>
+                  <td><span class="changed-gen">des</span> Angebot<span class="changed-gen">s</span></td>
+                  <td><span class="changed-gen">eines</span> Restaurant<span class="changed-gen">s</span></td>
+                  <td><span class="changed-gen">seines / ihres</span> Mittagsbüfett<span class="changed-gen">s</span></td>
+                  <td><strong>+ -s / -es</strong></td>
+                </tr>
+                <tr>
+                  <td class="verb-cell">Femininum <span class="art art-die">die</span></td>
+                  <td><span class="changed-gen">der</span> App</td>
+                  <td><span class="changed-gen">einer</span> App</td>
+                  <td><span class="changed-gen">seiner / ihrer</span> App</td>
+                  <td><em>no ending</em></td>
+                </tr>
+                <tr>
+                  <td class="verb-cell">Plural <span class="art art-pl">die</span></td>
+                  <td><span class="changed-gen">der</span> Tüten</td>
+                  <td>—</td>
+                  <td><span class="changed-gen">seiner / ihrer</span> Tüten</td>
+                  <td><em>no ending</em></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>2. When to Add <code>-s</code> vs. <code>-es</code> (Mask. &amp; Neut.)</h3>
+            <ul>
+              <li><strong>Default rule (<code>-s</code>):</strong> Multi-syllable masculine and neuter singular nouns simply add <strong>-s</strong>:<br>
+                <em>das Angebot &rarr; des Angebot<strong>s</strong></em><br>
+                <em>das Restaurant &rarr; eines Restaurant<strong>s</strong></em></li>
+              <li><strong>Mandatory <code>-es</code>:</strong> Nouns ending in <strong>-s, -ss, -ß, -z, or -tz</strong> must add <strong>-es</strong> for pronunciation:<br>
+                <em>der Preis &rarr; des Preis<strong>es</strong></em>, <em>das Gesetz &rarr; des Gesetz<strong>es</strong></em></li>
+              <li><strong>One-syllable nouns:</strong> Usually take <strong>-es</strong> so they sound smoother:<br>
+                <em>der Tag &rarr; des Tag<strong>es</strong></em>, <em>das Jahr &rarr; des Jahr<strong>es</strong></em></li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>3. Spoken German &amp; No-Article Rule (<code>von + Dativ</code>)</h3>
+            <ul>
+              <li><strong>In everyday spoken German</strong>, speakers often replace the Genitiv with <strong>von + Dativ</strong>:<br>
+                <em>Written:</em> der Direktor <strong>eines Hotels</strong><br>
+                <em>Spoken:</em> der Direktor <strong>von einem Hotel</strong></li>
+              <li><strong>Mandatory <code>von + Dativ</code>:</strong> Whenever the second noun has <strong>no article</strong> (very common with plural nouns), you <em>must</em> use <strong>von</strong>:<br>
+                <em>das Mindesthaltbarkeitsdatum <strong>von Lebensmitteln</strong></em></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>4. Chapter 22 Examples in Context</h3>
+          <div class="table-wrap" style="margin-top: 0.65rem; margin-bottom: 0;">
+            <table>
+              <thead>
+                <tr><th>German Sentence</th><th>Genitiv Phrase</th><th>English Translation</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="example-de">Die Nutzerinnen und Nutzer <strong>der App</strong> retten Lebensmittel.</td>
+                  <td><span class="case-badge case-gen">Fem.</span> der App</td>
+                  <td class="example-en">The users <strong>of the app</strong> rescue food.</td>
+                </tr>
+                <tr>
+                  <td class="example-de">Den Inhalt <strong>der Tüten</strong> kennen sie oft nicht.</td>
+                  <td><span class="case-badge case-gen">Plural</span> der Tüten</td>
+                  <td class="example-en">They often don't know the contents <strong>of the bags</strong>.</td>
+                </tr>
+                <tr>
+                  <td class="example-de">Der Direktor <strong>eines Restaurants</strong> bietet die Reste <strong>seines Mittagsbüfetts</strong> an.</td>
+                  <td><span class="case-badge case-gen">Neut.</span> eines Restaurants / seines Mittagsbüfetts</td>
+                  <td class="example-en">The director <strong>of a restaurant</strong> offers the leftovers <strong>of his lunch buffet</strong>.</td>
+                </tr>
+                <tr>
+                  <td class="example-de">„Rettertüten“ sind schon Teil <strong>des Angebots</strong>.</td>
+                  <td><span class="case-badge case-gen">Neut.</span> des Angebots</td>
+                  <td class="example-en">"Rescue bags" are already part <strong>of the offering</strong>.</td>
+                </tr>
+                <tr>
+                  <td class="example-de">Man bekommt Brot vom Vortag zur Hälfte <strong>des Preises</strong>.</td>
+                  <td><span class="case-badge case-gen">Mask.</span> des Preises</td>
+                  <td class="example-en">You get previous-day bread for half <strong>of the price</strong>.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL: CH 22 VORSCHLÄGE & AUSSPRACHE -->
+      <section id="panel-ch22-speaking" class="topic-panel">
+        <div class="panel-header ch22-header">
+          <h2>Vorschläge machen &amp; Auslautverhärtung</h2>
+          <p>Useful B1 speaking phrases for planning an event together (like a <em>Kleidertauschparty</em>) plus the key German pronunciation rule for <strong>b, d, g</strong>.</p>
+        </div>
+
+        <div class="card">
+          <h3>1. Redemittel: Making Suggestions &amp; Reacting</h3>
+          <div class="table-wrap" style="margin-top: 0.75rem; margin-bottom: 0;">
+            <table>
+              <thead>
+                <tr><th>Category</th><th>German Phrase</th><th>English Translation</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td rowspan="8"><span class="case-badge case-akk">Vorschläge machen &amp; organisieren</span></td>
+                  <td class="verb-cell">Wollen wir ...?</td>
+                  <td>Shall we ...? / Do you want to ...?</td>
+                </tr>
+                <tr>
+                  <td class="verb-cell">Was meinst du?</td>
+                  <td>What do you think?</td>
+                </tr>
+                <tr>
+                  <td class="verb-cell">Was hältst du davon, ...?</td>
+                  <td>What do you think of ...? (+ <em>wenn</em>-clause or <em>zu</em>-infinitive)</td>
+                </tr>
+                <tr>
+                  <td class="verb-cell">Bist du damit einverstanden?</td>
+                  <td>Do you agree with that? / Are you okay with that?</td>
+                </tr>
+                <tr>
+                  <td class="verb-cell">Oder hast du einen anderen Vorschlag?</td>
+                  <td>Or do you have another suggestion?</td>
+                </tr>
+                <tr>
+                  <td class="verb-cell">Jetzt müssen wir noch überlegen / darüber sprechen, ...</td>
+                  <td>Now we still need to think about / talk about ...</td>
+                </tr>
+                <tr>
+                  <td class="verb-cell">Wer kümmert sich um ...?</td>
+                  <td>Who will take care of ...? (+ Akkusativ)</td>
+                </tr>
+                <tr>
+                  <td class="verb-cell">Kannst du dich / Könnt ihr euch / Können Sie sich um ... kümmern?</td>
+                  <td>Can you take care of ...?</td>
+                </tr>
+                <tr>
+                  <td rowspan="4"><span class="case-badge case-dat">Auf Vorschläge reagieren</span></td>
+                  <td class="verb-cell">Gut, das machen wir.</td>
+                  <td>Good, let's do that.</td>
+                </tr>
+                <tr>
+                  <td class="verb-cell">Okay, so machen wir das.</td>
+                  <td>Okay, that's how we'll do it.</td>
+                </tr>
+                <tr>
+                  <td class="verb-cell">Das kann ich gern machen.</td>
+                  <td>I'd be happy to do that.</td>
+                </tr>
+                <tr>
+                  <td class="verb-cell">Na klar, das übernehme ich.</td>
+                  <td>Of course, I'll take care of / handle that.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>2. Aussprache: Auslautverhärtung (Final Consonant Devoicing)</h3>
+          <p>In German, the soft consonants <strong>b, d, g</strong> are pronounced <strong>hard</strong> — as <strong>p, t, k</strong> — whenever they stand at the <strong>end of a word or syllable</strong> (even if other consonants follow, like in <em>trägst</em> or <em>schreibt</em>).</p>
+          <div class="table-wrap" style="margin-top: 0.85rem; margin-bottom: 0;">
+            <table>
+              <thead>
+                <tr><th>Letter</th><th>Hard at End of Syllable/Word (p / t / k)</th><th>Soft at Start of Syllable (b / d / g)</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="verb-cell">b &rarr; p</td>
+                  <td>a<strong>b</strong> [ap], schrei<strong>b</strong>t [ʃraɪ̯pt]</td>
+                  <td>schrei<strong>b</strong>en [ˈʃraɪ̯bən]</td>
+                </tr>
+                <tr>
+                  <td class="verb-cell">d &rarr; t</td>
+                  <td>wir<strong>d</strong> [vɪrt], Gel<strong>d</strong>spende [ˈɡɛltˌʃpɛndə]</td>
+                  <td>wer<strong>d</strong>en [ˈveːɐ̯dən]</td>
+                </tr>
+                <tr>
+                  <td class="verb-cell">g &rarr; k</td>
+                  <td>Anzu<strong>g</strong> [ˈant͡suːk], trä<strong>g</strong>st [tʁɛːkst]</td>
+                  <td>Anzü<strong>g</strong>e [ˈant͡syːɡə]</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL: VOCABULARY BANK -->
+      <section id="panel-vocab" class="topic-panel">
+        <div class="panel-header vocab-header">
+          <h2>Wortschatz — Vocabulary Bank</h2>
+          <p>Searchable personal vocabulary collected from your lessons, with color-coded articles (<span style="color:#bfdbfe;font-weight:600;">der</span> / <span style="color:#fbcfe8;font-weight:600;">die</span> / <span style="color:#bbf7d0;font-weight:600;">das</span>), plural forms, verb notes, translations, and examples.</p>
+          <div class="stats-row">
+            <span class="stat-pill">Total Words: <strong>147</strong></span>
+            <span class="stat-pill">Nouns: <strong>79</strong></span>
+            <span class="stat-pill">Verbs: <strong>42</strong></span>
+            <span class="stat-pill">Adj. &amp; Adv.: <strong>26</strong></span>
+          </div>
+        </div>
+
+        <div class="controls">
+          <div class="search-wrap">
+            <input type="text" id="vocabSearchInput" placeholder="Search German word, English meaning, or example..." aria-label="Search vocabulary" />
+          </div>
+          <div class="filter-group">
+            <button class="vocab-filter-btn active" data-vfilter="all">All</button>
+            <button class="vocab-filter-btn" data-vfilter="Noun">Nouns</button>
+            <button class="vocab-filter-btn" data-vfilter="Verb">Verbs</button>
+            <button class="vocab-filter-btn" data-vfilter="Adj. &amp; Adv.">Adj. &amp; Adv.</button>
+            <select id="vocabTopicSelect" class="prep-select" aria-label="Filter by lesson topic">
+              <option value="all">All topics</option>
+              <option value="Ch. 22 — Konsum & Umwelt">Ch. 22 — Konsum & Umwelt</option>
+<option value="Ch. 22 — Repair Café">Ch. 22 — Repair Café</option>
+<option value="Ch. 22 — Mode & Essen">Ch. 22 — Mode & Essen</option>
+<option value="Lesson 1 — Podcasts & Handynutzung">Lesson 1 — Podcasts & Handynutzung</option>
+<option value="Exercise 3a">Exercise 3a</option>
+<option value="Lesson 1 — Social Media & Apps">Lesson 1 — Social Media & Apps</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="results-meta" id="vocabCountDisplay">Showing 147 of 147 vocabulary items</div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>German Word</th>
+                <th>Type</th>
+                <th>English Translation</th>
+                <th>Example Sentence</th>
+              </tr>
+            </thead>
+            <tbody id="vocabTableBody"></tbody>
+          </table>
+          <div id="vocabEmptyState" class="empty-state" style="display: none;">
+            No vocabulary items match your current search or filter.
+          </div>
+        </div>
+      </section>
+
       <!-- PANEL 0: AKKUSATIV VS DATIV -->
-      <section id="panel-cases" class="topic-panel active">
+      <section id="panel-cases" class="topic-panel">
         <div class="panel-header">
           <h2>Akkusativ vs. Dativ — When to Use Which</h2>
           <p>The complete decision guide for German cases: sentence roles, article &amp; pronoun endings, prepositions, two-way prepositions (<em>Wo?</em> vs. <em>Wohin?</em>), and pure Dativ verbs.</p>
@@ -564,7 +1095,7 @@
             <p><strong>Question to ask:</strong> <em>Wem?</em> (To whom / for whom?)</p>
             <ul>
               <li>The <strong>recipient or beneficiary</strong> of an action (often "to" or "for" someone in English).</li>
-              <li>Used with specific <strong>pure Dativ verbs</strong> (<em>helfen, danken, gehören, gefallen, folgen, passen...</em>).</li>
+              <li>Used with specific <strong>pure Dativ verbs</strong> (<em>helfen, danken, gehören, gefallen, folgen, passen, schaden...</em>).</li>
               <li>Used for <strong>static location / position</strong> (<em>Wo?</em>) with two-way prepositions.</li>
               <li>Used for many <strong>time expressions</strong> (<em>am Montag, im Sommer, vor einer Woche</em>).</li>
             </ul>
@@ -724,61 +1255,31 @@
                   <td><span class="case-badge case-dat">+ Dativ</span> &nbsp;(no change of place)</td>
                 </tr>
                 <tr>
-                  <td>
-                    <div class="example-de">Ich gehe <strong>in den Park</strong>.</div>
-                    <div class="example-en">I am going into the park. (destination)</div>
-                  </td>
-                  <td>
-                    <div class="example-de">Ich bin / jogge <strong>im (= in dem) Park</strong>.</div>
-                    <div class="example-en">I am / jog in the park. (already there)</div>
-                  </td>
+                  <td><div class="example-de">Ich gehe <strong>in den Park</strong>.</div><div class="example-en">I am going into the park. (destination)</div></td>
+                  <td><div class="example-de">Ich bin / jogge <strong>im (= in dem) Park</strong>.</div><div class="example-en">I am / jog in the park. (already there)</div></td>
                 </tr>
                 <tr>
-                  <td>
-                    <div class="example-de">Ich <strong>stelle</strong> die Tasse <strong>auf den Tisch</strong>.</div>
-                    <div class="example-en">I put (stand) the cup onto the table.</div>
-                  </td>
-                  <td>
-                    <div class="example-de">Die Tasse <strong>steht auf dem Tisch</strong>.</div>
-                    <div class="example-en">The cup is standing on the table.</div>
-                  </td>
+                  <td><div class="example-de">Ich <strong>stelle</strong> die Tasse <strong>auf den Tisch</strong>.</div><div class="example-en">I put (stand) the cup onto the table.</div></td>
+                  <td><div class="example-de">Die Tasse <strong>steht auf dem Tisch</strong>.</div><div class="example-en">The cup is standing on the table.</div></td>
                 </tr>
                 <tr>
-                  <td>
-                    <div class="example-de">Ich <strong>lege</strong> das Handy <strong>auf das Bett</strong>.</div>
-                    <div class="example-en">I lay the phone onto the bed.</div>
-                  </td>
-                  <td>
-                    <div class="example-de">Das Handy <strong>liegt auf dem Bett</strong>.</div>
-                    <div class="example-en">The phone is lying on the bed.</div>
-                  </td>
+                  <td><div class="example-de">Ich <strong>lege</strong> das Handy <strong>auf das Bett</strong>.</div><div class="example-en">I lay the phone onto the bed.</div></td>
+                  <td><div class="example-de">Das Handy <strong>liegt auf dem Bett</strong>.</div><div class="example-en">The phone is lying on the bed.</div></td>
                 </tr>
                 <tr>
-                  <td>
-                    <div class="example-de">Ich <strong>setze mich</strong> <strong>auf den Stuhl</strong>.</div>
-                    <div class="example-en">I sit myself down onto the chair.</div>
-                  </td>
-                  <td>
-                    <div class="example-de">Ich <strong>sitze auf dem Stuhl</strong>.</div>
-                    <div class="example-en">I am sitting on the chair.</div>
-                  </td>
+                  <td><div class="example-de">Ich <strong>setze mich</strong> <strong>auf den Stuhl</strong>.</div><div class="example-en">I sit myself down onto the chair.</div></td>
+                  <td><div class="example-de">Ich <strong>sitze auf dem Stuhl</strong>.</div><div class="example-en">I am sitting on the chair.</div></td>
                 </tr>
                 <tr>
-                  <td>
-                    <div class="example-de">Ich <strong>hänge</strong> das Bild <strong>an die Wand</strong>.</div>
-                    <div class="example-en">I hang the picture onto the wall.</div>
-                  </td>
-                  <td>
-                    <div class="example-de">Das Bild <strong>hängt an der Wand</strong>.</div>
-                    <div class="example-en">The picture is hanging on the wall.</div>
-                  </td>
+                  <td><div class="example-de">Ich <strong>hänge</strong> das Bild <strong>an die Wand</strong>.</div><div class="example-en">I hang the picture onto the wall.</div></td>
+                  <td><div class="example-de">Das Bild <strong>hängt an der Wand</strong>.</div><div class="example-en">The picture is hanging on the wall.</div></td>
                 </tr>
               </tbody>
             </table>
           </div>
 
           <div class="callout-warn" style="margin-bottom: 0;">
-            <strong>Important Connection to Lesson 1:</strong> When a two-way preposition (like <em>auf, an, über, in, vor</em>) is part of a <strong>verb with a fixed preposition</strong> (e.g., <em>warten <strong>auf</strong></em>, <em>denken <strong>an</strong></em>, <em>teilnehmen <strong>an</strong></em>), ignore <em>Wo? / Wohin?</em> — just memorize the fixed case from the <em>Verben mit Präpositionen</em> tab!
+            <strong>Important Connection:</strong> When a two-way preposition (like <em>auf, an, über, in, vor</em>) is part of a <strong>verb with a fixed preposition</strong> (e.g., <em>warten <strong>auf</strong></em>, <em>denken <strong>an</strong></em>, <em>teilnehmen <strong>an</strong></em>), ignore <em>Wo? / Wohin?</em> — just memorize the fixed case from the <em>Verben mit Präpositionen</em> tab!
           </div>
         </div>
 
@@ -788,73 +1289,22 @@
           <div class="table-wrap" style="margin-top: 0.75rem; margin-bottom: 0;">
             <table>
               <thead>
-                <tr>
-                  <th>Dativ Verb</th>
-                  <th>English Meaning</th>
-                  <th>Example</th>
-                </tr>
+                <tr><th>Dativ Verb</th><th>English Meaning</th><th>Example</th></tr>
               </thead>
               <tbody>
-                <tr>
-                  <td class="verb-cell">helfen</td>
-                  <td>to help</td>
-                  <td><span class="example-de">Kannst du <strong>mir</strong> helfen?</span></td>
-                </tr>
-                <tr>
-                  <td class="verb-cell">danken</td>
-                  <td>to thank</td>
-                  <td><span class="example-de">Ich danke <strong>dir</strong> für die Hilfe.</span></td>
-                </tr>
-                <tr>
-                  <td class="verb-cell">folgen</td>
-                  <td>to follow (also social media!)</td>
-                  <td><span class="example-de">Ich folge <strong>einem bekannten Kanal</strong> auf Instagram.</span></td>
-                </tr>
-                <tr>
-                  <td class="verb-cell">gefallen</td>
-                  <td>to please / to like</td>
-                  <td><span class="example-de">Die neue App gefällt <strong>mir</strong> sehr gut.</span></td>
-                </tr>
-                <tr>
-                  <td class="verb-cell">gehören</td>
-                  <td>to belong to</td>
-                  <td><span class="example-de">Wem gehört das Buch? – Es gehört <strong>meiner Schwester</strong>.</span></td>
-                </tr>
-                <tr>
-                  <td class="verb-cell">antworten</td>
-                  <td>to answer (a person)</td>
-                  <td><span class="example-de">Er hat <strong>dem Lehrer</strong> sofort geantwortet.</span></td>
-                </tr>
-                <tr>
-                  <td class="verb-cell">glauben</td>
-                  <td>to believe (a person)</td>
-                  <td><span class="example-de">Ich glaube <strong>dir</strong> jedes Wort.</span></td>
-                </tr>
-                <tr>
-                  <td class="verb-cell">passen / stehen</td>
-                  <td>to fit / to suit</td>
-                  <td><span class="example-de">Die Jacke passt <strong>ihm</strong> perfekt.</span></td>
-                </tr>
-                <tr>
-                  <td class="verb-cell">schmecken</td>
-                  <td>to taste good (to someone)</td>
-                  <td><span class="example-de">Die Pasta schmeckt <strong>uns</strong> super!</span></td>
-                </tr>
-                <tr>
-                  <td class="verb-cell">gratulieren</td>
-                  <td>to congratulate</td>
-                  <td><span class="example-de">Wir gratulieren <strong>Ihnen</strong> zum Erfolg.</span></td>
-                </tr>
-                <tr>
-                  <td class="verb-cell">zuhören</td>
-                  <td>to listen to</td>
-                  <td><span class="example-de">Hör <strong>mir</strong> bitte kurz zu!</span></td>
-                </tr>
-                <tr>
-                  <td class="verb-cell">vertrauen</td>
-                  <td>to trust</td>
-                  <td><span class="example-de">Sie vertraut <strong>ihren Freunden</strong>.</span></td>
-                </tr>
+                <tr><td class="verb-cell">helfen</td><td>to help</td><td><span class="example-de">Kannst du <strong>mir</strong> helfen?</span></td></tr>
+                <tr><td class="verb-cell">danken</td><td>to thank</td><td><span class="example-de">Ich danke <strong>dir</strong> für die Hilfe.</span></td></tr>
+                <tr><td class="verb-cell">folgen</td><td>to follow (also social media!)</td><td><span class="example-de">Ich folge <strong>einem bekannten Kanal</strong> auf Instagram.</span></td></tr>
+                <tr><td class="verb-cell">gefallen</td><td>to please / to like</td><td><span class="example-de">Die neue App gefällt <strong>mir</strong> sehr gut.</span></td></tr>
+                <tr><td class="verb-cell">gehören</td><td>to belong to</td><td><span class="example-de">Wem gehört das Buch? – Es gehört <strong>meiner Schwester</strong>.</span></td></tr>
+                <tr><td class="verb-cell">schaden</td><td>to harm, to damage</td><td><span class="example-de">Fast Fashion schadet <strong>der Umwelt</strong>.</span></td></tr>
+                <tr><td class="verb-cell">antworten</td><td>to answer (a person)</td><td><span class="example-de">Er hat <strong>dem Lehrer</strong> sofort geantwortet.</span></td></tr>
+                <tr><td class="verb-cell">glauben</td><td>to believe (a person)</td><td><span class="example-de">Ich glaube <strong>dir</strong> jedes Wort.</span></td></tr>
+                <tr><td class="verb-cell">passen / stehen</td><td>to fit / to suit</td><td><span class="example-de">Die Jacke passt <strong>ihm</strong> perfekt.</span></td></tr>
+                <tr><td class="verb-cell">schmecken</td><td>to taste good (to someone)</td><td><span class="example-de">Die Pasta schmeckt <strong>uns</strong> super!</span></td></tr>
+                <tr><td class="verb-cell">gratulieren</td><td>to congratulate</td><td><span class="example-de">Wir gratulieren <strong>Ihnen</strong> zum Erfolg.</span></td></tr>
+                <tr><td class="verb-cell">zuhören</td><td>to listen to</td><td><span class="example-de">Hör <strong>mir</strong> bitte kurz zu!</span></td></tr>
+                <tr><td class="verb-cell">vertrauen</td><td>to trust</td><td><span class="example-de">Sie vertraut <strong>ihren Freunden</strong>.</span></td></tr>
               </tbody>
             </table>
           </div>
@@ -864,7 +1314,7 @@
           <strong>3-Step Mental Checklist When Writing or Speaking:</strong>
           <ol style="margin-top: 0.45rem; padding-left: 1.3rem;">
             <li><strong>Is there a preposition right before the noun?</strong> If yes, the preposition decides the case (Always Akk, Always Dat, Fixed-Preposition Verb, or <em>Wo?</em>=Dat / <em>Wohin?</em>=Akk).</li>
-            <li><strong>No preposition? Check the verb.</strong> Is it a pure Dativ verb (<em>helfen, danken, folgen, gefallen, gehören...</em>)? If yes &rarr; <strong>Dativ</strong>.</li>
+            <li><strong>No preposition? Check the verb.</strong> Is it a pure Dativ verb (<em>helfen, danken, folgen, gefallen, gehören, schaden...</em>)? If yes &rarr; <strong>Dativ</strong>.</li>
             <li><strong>Two objects in the sentence?</strong> The <em>person receiving</em> (<em>Wem?</em>) is <strong>Dativ</strong>, and the <em>thing being acted on</em> (<em>Wen/Was?</em>) is <strong>Akkusativ</strong>.</li>
           </ol>
         </div>
@@ -876,10 +1326,10 @@
           <h2>Verben mit festen Präpositionen</h2>
           <p>Essential German verbs with fixed prepositions, grammatical cases, <em>da(r)- / wo(r)-</em> forms, English translations, and example sentences.</p>
           <div class="stats-row">
-            <span class="stat-pill">Total Verbs: <strong>71</strong></span>
+            <span class="stat-pill">Total Verbs: <strong>73</strong></span>
             <span class="stat-pill">Akkusativ: <strong>37</strong></span>
-            <span class="stat-pill">Dativ: <strong>34</strong></span>
-            <span class="stat-pill">From Your Lesson: <strong>9</strong></span>
+            <span class="stat-pill">Dativ: <strong>36</strong></span>
+            <span class="stat-pill">From Your Lessons: <strong>20</strong></span>
           </div>
         </div>
 
@@ -891,7 +1341,7 @@
             <button class="filter-btn active" data-filter="all">All</button>
             <button class="filter-btn" data-filter="Akkusativ">Akkusativ</button>
             <button class="filter-btn" data-filter="Dativ">Dativ</button>
-            <button class="filter-btn" data-filter="sheet">From Lesson</button>
+            <button class="filter-btn" data-filter="sheet">From Lessons</button>
             <select id="prepSelect" class="prep-select" aria-label="Filter by preposition">
               <option value="all">All prepositions</option>
               <option value="an">an</option>
@@ -912,7 +1362,7 @@
           </div>
         </div>
 
-        <div class="results-meta" id="countDisplay">Showing 71 of 71 verbs</div>
+        <div class="results-meta" id="countDisplay">Showing 73 of 73 verbs</div>
 
         <div class="table-wrap">
           <table>
@@ -967,43 +1417,15 @@
           <div class="table-wrap" style="margin-top: 0.75rem; margin-bottom: 0;">
             <table>
               <thead>
-                <tr>
-                  <th>Verb + Preposition</th>
-                  <th>German Example</th>
-                  <th>English Translation</th>
-                </tr>
+                <tr><th>Verb + Preposition</th><th>German Example</th><th>English Translation</th></tr>
               </thead>
               <tbody>
-                <tr>
-                  <td class="verb-cell">sich interessieren für</td>
-                  <td class="example-de">Ich liebe Mode. <strong>Dafür</strong> interessiere ich mich besonders.</td>
-                  <td class="example-en">I love fashion. I am especially interested in it.</td>
-                </tr>
-                <tr>
-                  <td class="verb-cell">sich informieren über</td>
-                  <td class="example-de">Manchmal lese ich etwas Interessantes. <strong>Darüber</strong> informiere ich mich dann genauer.</td>
-                  <td class="example-en">Sometimes I read something interesting. Then I find out more about it.</td>
-                </tr>
-                <tr>
-                  <td class="verb-cell">sich freuen auf</td>
-                  <td class="example-de">Die Rezepte koche ich gern mit meiner Freundin nach. <strong>Darauf</strong> freuen wir uns immer.</td>
-                  <td class="example-en">I like recreating the recipes with my friend. We always look forward to it.</td>
-                </tr>
-                <tr>
-                  <td class="verb-cell">nutzen für</td>
-                  <td class="example-de"><strong>Wofür</strong> nutzen Sie soziale Medien?</td>
-                  <td class="example-en">What do you use social media for?</td>
-                </tr>
-                <tr>
-                  <td class="verb-cell">sich informieren über</td>
-                  <td class="example-de"><strong>Worüber</strong> informieren Sie sich, wenn Sie fernsehen?</td>
-                  <td class="example-en">What do you inform yourself about when you watch TV?</td>
-                </tr>
-                <tr>
-                  <td class="verb-cell">gehen um</td>
-                  <td class="example-de"><strong>Worum</strong> geht es denn?</td>
-                  <td class="example-en">What is it about?</td>
-                </tr>
+                <tr><td class="verb-cell">sich interessieren für</td><td class="example-de">Ich liebe Mode. <strong>Dafür</strong> interessiere ich mich besonders.</td><td class="example-en">I love fashion. I am especially interested in it.</td></tr>
+                <tr><td class="verb-cell">sich informieren über</td><td class="example-de">Manchmal lese ich etwas Interessantes. <strong>Darüber</strong> informiere ich mich dann genauer.</td><td class="example-en">Sometimes I read something interesting. Then I find out more about it.</td></tr>
+                <tr><td class="verb-cell">sich freuen auf</td><td class="example-de">Die Rezepte koche ich gern mit meiner Freundin nach. <strong>Darauf</strong> freuen wir uns immer.</td><td class="example-en">I like recreating the recipes with my friend. We always look forward to it.</td></tr>
+                <tr><td class="verb-cell">nutzen für</td><td class="example-de"><strong>Wofür</strong> nutzen Sie soziale Medien?</td><td class="example-en">What do you use social media for?</td></tr>
+                <tr><td class="verb-cell">sich informieren über</td><td class="example-de"><strong>Worüber</strong> informieren Sie sich, wenn Sie fernsehen?</td><td class="example-en">What do you inform yourself about when you watch TV?</td></tr>
+                <tr><td class="verb-cell">gehen um</td><td class="example-de"><strong>Worum</strong> geht es denn?</td><td class="example-en">What is it about?</td></tr>
               </tbody>
             </table>
           </div>
@@ -1020,33 +1442,13 @@
           <div class="table-wrap" style="margin-top: 0.9rem; margin-bottom: 0;">
             <table>
               <thead>
-                <tr>
-                  <th>Clause Type</th>
-                  <th>German Example</th>
-                  <th>English Translation</th>
-                </tr>
+                <tr><th>Clause Type</th><th>German Example</th><th>English Translation</th></tr>
               </thead>
               <tbody>
-                <tr>
-                  <td><span class="case-badge case-akk">dass-Satz</span></td>
-                  <td class="example-de">Wir sollten <strong>darauf achten</strong>, <span class="highlight">dass</span> der Handykonsum nicht zu einer Sucht wird.</td>
-                  <td class="example-en">We should make sure that phone use doesn't become an addiction.</td>
-                </tr>
-                <tr>
-                  <td><span class="case-badge case-dat">ob-Satz</span></td>
-                  <td class="example-de">Ich habe mich noch nicht <strong>damit auseinandergesetzt</strong>, <span class="highlight">ob</span> das eine Sucht ist.</td>
-                  <td class="example-en">I haven't dealt with whether that is an addiction yet.</td>
-                </tr>
-                <tr>
-                  <td><span class="case-badge case-dat">W-Frage</span></td>
-                  <td class="example-de">Daher sollte man immer <strong>darüber nachdenken</strong>, <span class="highlight">wie</span> man das Handy tatsächlich verwendet.</td>
-                  <td class="example-en">Therefore, one should always think about how one actually uses their phone.</td>
-                </tr>
-                <tr>
-                  <td><span class="case-badge case-akk">Infinitiv + zu</span></td>
-                  <td class="example-de">Viele Menschen haben sich <strong>daran gewöhnt</strong>, das Handy immer dabei <span class="highlight">zu haben</span>.</td>
-                  <td class="example-en">Many people have gotten used to always having their phone with them.</td>
-                </tr>
+                <tr><td><span class="case-badge case-akk">dass-Satz</span></td><td class="example-de">Wir sollten <strong>darauf achten</strong>, <span class="highlight">dass</span> der Handykonsum nicht zu einer Sucht wird.</td><td class="example-en">We should make sure that phone use doesn't become an addiction.</td></tr>
+                <tr><td><span class="case-badge case-dat">ob-Satz</span></td><td class="example-de">Ich habe mich noch nicht <strong>damit auseinandergesetzt</strong>, <span class="highlight">ob</span> das eine Sucht ist.</td><td class="example-en">I haven't dealt with whether that is an addiction yet.</td></tr>
+                <tr><td><span class="case-badge case-dat">W-Frage</span></td><td class="example-de">Daher sollte man immer <strong>darüber nachdenken</strong>, <span class="highlight">wie</span> man das Handy tatsächlich verwendet.</td><td class="example-en">Therefore, one should always think about how one actually uses their phone.</td></tr>
+                <tr><td><span class="case-badge case-akk">Infinitiv + zu</span></td><td class="example-de">Viele Menschen haben sich <strong>daran gewöhnt</strong>, das Handy immer dabei <span class="highlight">zu haben</span>.</td><td class="example-en">Many people have gotten used to always having their phone with them.</td></tr>
               </tbody>
             </table>
           </div>
@@ -1066,33 +1468,13 @@
           <div class="table-wrap" style="margin-top: 0.85rem; margin-bottom: 0;">
             <table>
               <thead>
-                <tr>
-                  <th>Hauptsatz (Main Clause)</th>
-                  <th>Infinitivsatz mit zu</th>
-                  <th>English Translation</th>
-                </tr>
+                <tr><th>Hauptsatz (Main Clause)</th><th>Infinitivsatz mit zu</th><th>English Translation</th></tr>
               </thead>
               <tbody>
-                <tr>
-                  <td>Der Podcast bietet die Möglichkeit,</td>
-                  <td class="example-de">Deutsch <strong>zu lernen</strong>.</td>
-                  <td class="example-en">The podcast offers the opportunity to learn German.</td>
-                </tr>
-                <tr>
-                  <td>Viele Menschen finden es interessant,</td>
-                  <td class="example-de">mehr über Psychologie <strong>zu erfahren</strong>.</td>
-                  <td class="example-en">Many people find it interesting to find out more about psychology.</td>
-                </tr>
-                <tr>
-                  <td>Und es ist möglich,</td>
-                  <td class="example-de">der Psychologin Fragen <strong>zu stellen</strong>.</td>
-                  <td class="example-en">And it is possible to ask the psychologist questions.</td>
-                </tr>
-                <tr>
-                  <td>Die Idee von diesem Podcast ist,</td>
-                  <td class="example-de">interessante Informationen aus der Geschichte <strong>weiterzugeben</strong>.</td>
-                  <td class="example-en">The idea of this podcast is to pass on interesting information from history.</td>
-                </tr>
+                <tr><td>Der Podcast bietet die Möglichkeit,</td><td class="example-de">Deutsch <strong>zu lernen</strong>.</td><td class="example-en">The podcast offers the opportunity to learn German.</td></tr>
+                <tr><td>Viele Menschen finden es interessant,</td><td class="example-de">mehr über Psychologie <strong>zu erfahren</strong>.</td><td class="example-en">Many people find it interesting to find out more about psychology.</td></tr>
+                <tr><td>Und es ist möglich,</td><td class="example-de">der Psychologin Fragen <strong>zu stellen</strong>.</td><td class="example-en">And it is possible to ask the psychologist questions.</td></tr>
+                <tr><td>Die Idee von diesem Podcast ist,</td><td class="example-de">interessante Informationen aus der Geschichte <strong>weiterzugeben</strong>.</td><td class="example-en">The idea of this podcast is to pass on interesting information from history.</td></tr>
               </tbody>
             </table>
           </div>
@@ -1172,38 +1554,13 @@
           <div class="table-wrap" style="margin-top: 0.75rem; margin-bottom: 0;">
             <table>
               <thead>
-                <tr>
-                  <th>Infinitive</th>
-                  <th>Present (ich / er)</th>
-                  <th>Perfekt</th>
-                  <th>Example Phrase</th>
-                </tr>
+                <tr><th>Infinitive</th><th>Present (ich / er)</th><th>Perfekt</th><th>Example Phrase</th></tr>
               </thead>
               <tbody>
-                <tr>
-                  <td class="verb-cell">liken</td>
-                  <td>ich like / er likt</td>
-                  <td>hat gelikt</td>
-                  <td class="example-de">einen Post <strong>liken</strong></td>
-                </tr>
-                <tr>
-                  <td class="verb-cell">posten</td>
-                  <td>ich poste / er postet</td>
-                  <td>hat gepostet</td>
-                  <td class="example-de">eine Story <strong>posten</strong></td>
-                </tr>
-                <tr>
-                  <td class="verb-cell">sharen</td>
-                  <td>ich share / er shart</td>
-                  <td>hat geshart</td>
-                  <td class="example-de">Inhalte mit Freunden <strong>sharen</strong> (or <em>teilen</em>)</td>
-                </tr>
-                <tr>
-                  <td class="verb-cell">taggen</td>
-                  <td>ich tagge / er taggt</td>
-                  <td>hat getaggt</td>
-                  <td class="example-de">etwas auf einem Foto <strong>taggen</strong></td>
-                </tr>
+                <tr><td class="verb-cell">liken</td><td>ich like / er likt</td><td>hat gelikt</td><td class="example-de">einen Post <strong>liken</strong></td></tr>
+                <tr><td class="verb-cell">posten</td><td>ich poste / er postet</td><td>hat gepostet</td><td class="example-de">eine Story <strong>posten</strong></td></tr>
+                <tr><td class="verb-cell">sharen</td><td>ich share / er shart</td><td>hat geshart</td><td class="example-de">Inhalte mit Freunden <strong>sharen</strong> (or <em>teilen</em>)</td></tr>
+                <tr><td class="verb-cell">taggen</td><td>ich tagge / er taggt</td><td>hat getaggt</td><td class="example-de">etwas auf einem Foto <strong>taggen</strong></td></tr>
               </tbody>
             </table>
           </div>
@@ -1227,8 +1584,100 @@
       });
     });
 
+    // Vocabulary table logic
+    const vocabData = [{"word": "Konsum", "article": "der", "plural": "singular", "type": "Noun", "topic": "Ch. 22 — Konsum & Umwelt", "translation": "consumption", "example_de": "<strong>Konsum</strong> und Umwelt – weniger ist mehr.", "example_en": "Consumption and the environment – less is more."}, {"word": "Umwelt", "article": "die", "plural": "singular", "type": "Noun", "topic": "Ch. 22 — Konsum & Umwelt", "translation": "environment", "example_de": "Die Herstellung hat der <strong>Umwelt</strong> weniger geschadet.", "example_en": "Manufacturing harmed the environment less."}, {"word": "Umweltsiegel", "article": "das", "plural": "die Umweltsiegel", "type": "Noun", "topic": "Ch. 22 — Konsum & Umwelt", "translation": "eco-label, environmental seal", "example_de": "Der Grüne Knopf ist ein bekanntes <strong>Umweltsiegel</strong>.", "example_en": "The Green Button is a well-known eco-label."}, {"word": "Mülltonne", "article": "die", "plural": "die Mülltonnen", "type": "Noun", "topic": "Ch. 22 — Konsum & Umwelt", "translation": "trash bin, garbage can", "example_de": "Die App rettet Lebensmittel vor der <strong>Mülltonne</strong>.", "example_en": "The app rescues food from the trash bin."}, {"word": "Einwegbecher", "article": "der", "plural": "die Einwegbecher", "type": "Noun", "topic": "Ch. 22 — Konsum & Umwelt", "translation": "disposable / single-use cup", "example_de": "Wie viele <strong>Einwegbecher</strong> verbraucht man in Deutschland pro Jahr?", "example_en": "How many disposable cups are used in Germany per year?"}, {"word": "Altkleidercontainer", "article": "der", "plural": "die Altkleidercontainer", "type": "Noun", "topic": "Ch. 22 — Konsum & Umwelt", "translation": "used-clothing donation bin", "example_de": "Alte Jacken kann man in den <strong>Altkleidercontainer</strong> werfen.", "example_en": "You can put old jackets into the used-clothing bin."}, {"word": "Elektroschrott", "article": "der", "plural": "singular", "type": "Noun", "topic": "Ch. 22 — Konsum & Umwelt", "translation": "electronic waste (e-waste)", "example_de": "Wie viel Kilogramm <strong>Elektroschrott</strong> entstehen jedes Jahr pro Person?", "example_en": "How many kilograms of e-waste are generated per person each year?"}, {"word": "Recyclinghof", "article": "der", "plural": "die Recyclinghöfe", "type": "Noun", "topic": "Ch. 22 — Konsum & Umwelt", "translation": "recycling center", "example_de": "Bringt kaputte Elektrogeräte zum <strong>Recyclinghof</strong>.", "example_en": "Take broken electrical devices to the recycling center."}, {"word": "Mülldeponie", "article": "die", "plural": "die Mülldeponien", "type": "Noun", "topic": "Ch. 22 — Konsum & Umwelt", "translation": "landfill, garbage dump", "example_de": "Viel Müll landet leider auf der <strong>Mülldeponie</strong>.", "example_en": "A lot of trash unfortunately ends up at the landfill."}, {"word": "Verpackung", "article": "die", "plural": "die Verpackungen", "type": "Noun", "topic": "Ch. 22 — Konsum & Umwelt", "translation": "packaging (Verpackungsmüll = packaging waste)", "example_de": "Gerichte zum Mitnehmen werden oft in Einweg<strong>verpackungen</strong> angeboten.", "example_en": "Takeaway meals are often offered in single-use packaging."}, {"word": "Kohlendioxid", "article": "das", "plural": "singular", "type": "Noun", "topic": "Ch. 22 — Konsum & Umwelt", "translation": "carbon dioxide (CO2)", "example_de": "Bei der Produktion entstehen jährlich 1,2 Milliarden Tonnen <strong>Kohlendioxid</strong>.", "example_en": "1.2 billion tons of carbon dioxide are produced annually during manufacturing."}, {"word": "Verschwendung", "article": "die", "plural": "usually singular", "type": "Noun", "topic": "Ch. 22 — Konsum & Umwelt", "translation": "waste, squandering", "example_de": "Immer mehr Menschen ärgern sich über diese <strong>Verschwendung</strong>.", "example_en": "More and more people are annoyed about this waste."}, {"word": "Gegenstand", "article": "der", "plural": "die Gegenstände", "type": "Noun", "topic": "Ch. 22 — Repair Café", "translation": "object, item", "example_de": "Pro Besucher wird nur ein <strong>Gegenstand</strong> angenommen.", "example_en": "Only one item is accepted per visitor."}, {"word": "Fachleute", "article": "die (Pl.)", "plural": "die Fachleute", "type": "Noun", "topic": "Ch. 22 — Repair Café", "translation": "specialists, experts", "example_de": "Einige von uns sind richtige <strong>Fachleute</strong>.", "example_en": "Some of us are real experts."}, {"word": "Reparatur", "article": "die", "plural": "die Reparaturen", "type": "Noun", "topic": "Ch. 22 — Repair Café", "translation": "repair", "example_de": "Wir arbeiten ehrenamtlich. Deshalb ist die <strong>Reparatur</strong> kostenlos.", "example_en": "We work voluntarily. Therefore, the repair is free of charge."}, {"word": "Geldspende", "article": "die", "plural": "die Geldspenden", "type": "Noun", "topic": "Ch. 22 — Repair Café", "translation": "monetary donation", "example_de": "Wir freuen uns über <strong>Geldspenden</strong>, um Ersatzteile zu kaufen.", "example_en": "We appreciate monetary donations to buy spare parts."}, {"word": "Ersatzteil", "article": "das", "plural": "die Ersatzteile", "type": "Noun", "topic": "Ch. 22 — Repair Café", "translation": "spare part", "example_de": "Mit Spenden können wir kleinere <strong>Ersatzteile</strong> kaufen.", "example_en": "With donations we can buy smaller spare parts."}, {"word": "Elektrogerät", "article": "das", "plural": "die Elektrogeräte", "type": "Noun", "topic": "Ch. 22 — Repair Café", "translation": "electrical appliance / device", "example_de": "Wenn wir ein <strong>Elektrogerät</strong> nicht mehr reparieren können, muss es recycelt werden.", "example_en": "If we can no longer repair an electrical device, it must be recycled."}, {"word": "Küchengerät", "article": "das", "plural": "die Küchengeräte", "type": "Noun", "topic": "Ch. 22 — Repair Café", "translation": "kitchen appliance", "example_de": "Wir reparieren <strong>Küchengeräte</strong>, Uhren, Kleidung und Spielzeug.", "example_en": "We repair kitchen appliances, watches, clothing, and toys."}, {"word": "Laufzettel", "article": "der", "plural": "die Laufzettel", "type": "Noun", "topic": "Ch. 22 — Repair Café", "translation": "intake slip, routing sheet", "example_de": "Simon hat den <strong>Laufzettel</strong> schon ausgefüllt.", "example_en": "Simon has already filled out the intake slip."}, {"word": "Schraube", "article": "die", "plural": "die Schrauben", "type": "Noun", "topic": "Ch. 22 — Repair Café", "translation": "screw", "example_de": "Man muss zuerst alle <strong>Schrauben</strong> lösen.", "example_en": "You first have to loosen all the screws."}, {"word": "Schraubenzieher", "article": "der", "plural": "die Schraubenzieher", "type": "Noun", "topic": "Ch. 22 — Repair Café", "translation": "screwdriver", "example_de": "Zum Öffnen des Radios braucht man einen <strong>Schraubenzieher</strong>.", "example_en": "To open the radio you need a screwdriver."}, {"word": "Netzstecker", "article": "der", "plural": "die Netzstecker", "type": "Noun", "topic": "Ch. 22 — Repair Café", "translation": "power plug", "example_de": "Der <strong>Netzstecker</strong> wurde schon einmal gewechselt.", "example_en": "The power plug was already replaced once."}, {"word": "Steckdose", "article": "die", "plural": "die Steckdosen", "type": "Noun", "topic": "Ch. 22 — Repair Café", "translation": "electrical outlet, socket", "example_de": "Steck den Stecker nicht in die <strong>Steckdose</strong>, solange das Gerät offen ist!", "example_en": "Don't plug it into the outlet while the device is open!"}, {"word": "Schwierigkeit", "article": "die", "plural": "die Schwierigkeiten", "type": "Noun", "topic": "Ch. 22 — Repair Café", "translation": "difficulty", "example_de": "Ajda kann das Radio nur mit <strong>Schwierigkeiten</strong> öffnen.", "example_en": "Ajda can only open the radio with difficulty."}, {"word": "Kleidungsstück", "article": "das", "plural": "die Kleidungsstücke", "type": "Noun", "topic": "Ch. 22 — Mode & Essen", "translation": "piece of clothing, garment", "example_de": "Früher mussten dreckige <strong>Kleidungsstücke</strong> oft chemisch gereinigt werden.", "example_en": "In the past, dirty garments often had to be dry-cleaned."}, {"word": "Modemarke", "article": "die", "plural": "die Modemarken", "type": "Noun", "topic": "Ch. 22 — Mode & Essen", "translation": "fashion brand", "example_de": "Manche <strong>Modemarken</strong> bringen fast jeden Monat neue Kollektionen auf den Markt.", "example_en": "Some fashion brands launch new collections almost every month."}, {"word": "Herstellung", "article": "die", "plural": "usually singular", "type": "Noun", "topic": "Ch. 22 — Mode & Essen", "translation": "manufacturing, production", "example_de": "Die <strong>Herstellung</strong> dieses Kleidungsstücks hat der Umwelt weniger geschadet.", "example_en": "The manufacturing of this garment harmed the environment less."}, {"word": "Produktionskosten", "article": "die (Pl.)", "plural": "die Produktionskosten", "type": "Noun", "topic": "Ch. 22 — Mode & Essen", "translation": "production costs", "example_de": "Kleidung wird außerhalb von Europa hergestellt, weil dort die <strong>Produktionskosten</strong> niedriger sind.", "example_en": "Clothing is made outside Europe because production costs are lower there."}, {"word": "Strecke", "article": "die", "plural": "die Strecken", "type": "Noun", "topic": "Ch. 22 — Mode & Essen", "translation": "distance, route", "example_de": "Ein T-Shirt hat oft eine <strong>Strecke</strong> von 20.000 km zurückgelegt.", "example_en": "A T-shirt has often covered a distance of 20,000 km."}, {"word": "Kleidersiegel", "article": "das", "plural": "die Kleidersiegel", "type": "Noun", "topic": "Ch. 22 — Mode & Essen", "translation": "textile/clothing certification seal", "example_de": "<strong>Kleidersiegel</strong> zeigen euch, ob die Arbeiter korrekt bezahlt wurden.", "example_en": "Clothing seals show you whether the workers were paid fairly."}, {"word": "Hilfsorganisation", "article": "die", "plural": "die Hilfsorganisationen", "type": "Noun", "topic": "Ch. 22 — Mode & Essen", "translation": "charity, aid organization", "example_de": "<strong>Hilfsorganisationen</strong> sammeln gebrauchte Kleidung.", "example_en": "Aid organizations collect used clothing."}, {"word": "Kleidertauschparty", "article": "die", "plural": "die Kleidertauschpartys", "type": "Noun", "topic": "Ch. 22 — Mode & Essen", "translation": "clothes-swapping party", "example_de": "In vielen Städten finden öffentliche <strong>Kleidertauschpartys</strong> statt.", "example_en": "Public clothes-swapping parties take place in many cities."}, {"word": "Knopf", "article": "der", "plural": "die Knöpfe", "type": "Noun", "topic": "Ch. 22 — Mode & Essen", "translation": "button", "example_de": "Der <strong>Knopf</strong> von eurem Hemd ist weg?", "example_en": "Is the button missing from your shirt?"}, {"word": "Loch", "article": "das", "plural": "die Löcher", "type": "Noun", "topic": "Ch. 22 — Mode & Essen", "translation": "hole", "example_de": "Der Pullover hat ein <strong>Loch</strong>.", "example_en": "The sweater has a hole."}, {"word": "Schere", "article": "die", "plural": "die Scheren", "type": "Noun", "topic": "Ch. 22 — Mode & Essen", "translation": "scissors", "example_de": "Nehmt <strong>Schere</strong>, Nadel und Faden und repariert es selbst.", "example_en": "Take scissors, needle, and thread and repair it yourself."}, {"word": "Nadel", "article": "die", "plural": "die Nadeln", "type": "Noun", "topic": "Ch. 22 — Mode & Essen", "translation": "needle", "example_de": "Mit <strong>Nadel</strong> und Faden kann man kleine Löcher nähen.", "example_en": "With a needle and thread you can sew small holes."}, {"word": "Faden", "article": "der", "plural": "die Fäden", "type": "Noun", "topic": "Ch. 22 — Mode & Essen", "translation": "thread", "example_de": "Ich brauche schwarzen <strong>Faden</strong> für den Knopf.", "example_en": "I need black thread for the button."}, {"word": "Lebensmittel", "article": "das", "plural": "die Lebensmittel (mostly Pl.)", "type": "Noun", "topic": "Ch. 22 — Mode & Essen", "translation": "food, groceries", "example_de": "In Deutschland werden jährlich 11 Millionen Tonnen <strong>Lebensmittel</strong> weggeworfen.", "example_en": "In Germany, 11 million tons of food are thrown away every year."}, {"word": "Reste", "article": "die (Pl.)", "plural": "Sg. der Rest", "type": "Noun", "topic": "Ch. 22 — Mode & Essen", "translation": "leftovers", "example_de": "Meistens esse ich die <strong>Reste</strong> am nächsten Tag.", "example_en": "Usually I eat the leftovers the next day."}, {"word": "Sonderangebot", "article": "das", "plural": "die Sonderangebote", "type": "Noun", "topic": "Ch. 22 — Mode & Essen", "translation": "special offer, discount deal", "example_de": "Im Discounter gibt es immer viele <strong>Sonderangebote</strong>.", "example_en": "At the discount supermarket there are always many special offers."}, {"word": "Überraschungstüte", "article": "die", "plural": "die Überraschungstüten", "type": "Noun", "topic": "Ch. 22 — Mode & Essen", "translation": "surprise bag", "example_de": "Die Kunden bekommen die Produkte als <strong>Überraschungstüten</strong>.", "example_en": "Customers receive the products as surprise bags."}, {"word": "Rettertüte", "article": "die", "plural": "die Rettertüten", "type": "Noun", "topic": "Ch. 22 — Mode & Essen", "translation": "rescue bag (discounted produce bag)", "example_de": "In Supermärkten sind <strong>Rettertüten</strong> schon Teil des Angebots.", "example_en": "In supermarkets, rescue bags are already part of the offering."}, {"word": "Mindesthaltbarkeitsdatum (MHD)", "article": "das", "plural": "die Mindesthaltbarkeitsdaten", "type": "Noun", "topic": "Ch. 22 — Mode & Essen", "translation": "best-before date", "example_de": "Wenn das <strong>Mindesthaltbarkeitsdatum</strong> bald abläuft, werden Produkte günstiger verkauft.", "example_en": "When the best-before date is about to expire, products are sold more cheaply."}, {"word": "Vortag", "article": "der", "plural": "die Vortage", "type": "Noun", "topic": "Ch. 22 — Mode & Essen", "translation": "the previous day", "example_de": "Man bekommt Brot und Kuchen vom <strong>Vortag</strong> zur Hälfte des Preises.", "example_en": "You can get bread and cake from the previous day for half the price."}, {"word": "Verbraucher / Verbraucherin", "article": "der / die", "plural": "die Verbraucher(innen)", "type": "Noun", "topic": "Ch. 22 — Mode & Essen", "translation": "consumer", "example_de": "Viele <strong>Verbraucherinnen und Verbraucher</strong> freuen sich über diese Angebote.", "example_en": "Many consumers are happy about these offers."}, {"word": "Empfehlung", "article": "die", "plural": "die Empfehlungen", "type": "Noun", "topic": "Ch. 22 — Mode & Essen", "translation": "recommendation", "example_de": "Ich gebe eine <strong>Empfehlung</strong> im Forum.", "example_en": "I give a recommendation in the forum."}, {"word": "wegwerfen", "article": "", "plural": "separable · wirft weg, hat weggeworfen", "type": "Verb", "topic": "Ch. 22 — Konsum & Umwelt", "translation": "to throw away", "example_de": "Wie viel Kilogramm Lebensmittel <strong>wirft</strong> jede Person pro Jahr <strong>weg</strong>?", "example_en": "How many kilograms of food does each person throw away per year?"}, {"word": "verbrauchen", "article": "", "plural": "inseparable · hat verbraucht", "type": "Verb", "topic": "Ch. 22 — Konsum & Umwelt", "translation": "to consume, to use up", "example_de": "Für eine Jeans werden 7000 Liter Wasser <strong>verbraucht</strong>.", "example_en": "7,000 liters of water are used for one pair of jeans."}, {"word": "entstehen", "article": "", "plural": "inseparable · ist entstanden", "type": "Verb", "topic": "Ch. 22 — Konsum & Umwelt", "translation": "to arise, to be produced / generated", "example_de": "Bei der Produktion <strong>entstehen</strong> große Mengen CO2.", "example_en": "Large amounts of CO2 are generated during production."}, {"word": "schätzen", "article": "", "plural": "regular", "type": "Verb", "topic": "Ch. 22 — Konsum & Umwelt", "translation": "to estimate", "example_de": "Recherchieren Sie oder <strong>schätzen</strong> Sie die Zahlen.", "example_en": "Research or estimate the numbers."}, {"word": "retten", "article": "", "plural": "regular (+ vor + Dat.)", "type": "Verb", "topic": "Ch. 22 — Konsum & Umwelt", "translation": "to save, to rescue", "example_de": "Unser Ziel ist, viele Gegenstände zu <strong>retten</strong>.", "example_en": "Our goal is to save many objects."}, {"word": "verschwenden", "article": "", "plural": "inseparable · hat verschwendet", "type": "Verb", "topic": "Ch. 22 — Konsum & Umwelt", "translation": "to waste", "example_de": "Ich möchte nicht so viel Essen <strong>verschwenden</strong>.", "example_en": "I don't want to waste so much food."}, {"word": "wechseln", "article": "", "plural": "regular", "type": "Verb", "topic": "Ch. 22 — Repair Café", "translation": "to change, to replace (e.g., a plug)", "example_de": "Ajda zeigt Simon, wie man einen Netzstecker <strong>wechselt</strong>.", "example_en": "Ajda shows Simon how to replace a power plug."}, {"word": "verschenken", "article": "", "plural": "inseparable · hat verschenkt", "type": "Verb", "topic": "Ch. 22 — Konsum & Umwelt", "translation": "to give away for free", "example_de": "Manches wird repariert oder <strong>verschenkt</strong>.", "example_en": "Some things are repaired or given away."}, {"word": "spenden", "article": "", "plural": "regular", "type": "Verb", "topic": "Ch. 22 — Mode & Essen", "translation": "to donate", "example_de": "<strong>Spendet</strong> oder tauscht eure Kleidung.", "example_en": "Donate or swap your clothing."}, {"word": "nähen", "article": "", "plural": "regular", "type": "Verb", "topic": "Ch. 22 — Mode & Essen", "translation": "to sew", "example_de": "Lernt <strong>nähen</strong>, um kleine Löcher zu reparieren.", "example_en": "Learn to sew to repair small holes."}, {"word": "auslüften", "article": "", "plural": "separable · hat ausgelüftet", "type": "Verb", "topic": "Ch. 22 — Mode & Essen", "translation": "to air out", "example_de": "Ihr könnt eure Jeans am Fenster <strong>auslüften</strong>.", "example_en": "You can air out your jeans by the window."}, {"word": "chemisch reinigen", "article": "", "plural": "regular", "type": "Verb", "topic": "Ch. 22 — Mode & Essen", "translation": "to dry-clean", "example_de": "Früher mussten Kleidungsstücke oft <strong>chemisch gereinigt</strong> werden.", "example_en": "In the past, garments often had to be dry-cleaned."}, {"word": "zurücklegen", "article": "", "plural": "separable · hat zurückgelegt", "type": "Verb", "topic": "Ch. 22 — Mode & Essen", "translation": "to cover (a distance)", "example_de": "Ein T-Shirt hat oft eine Strecke von 20.000 km <strong>zurückgelegt</strong>.", "example_en": "A T-shirt has often covered a distance of 20,000 km."}, {"word": "schaden", "article": "", "plural": "pure Dativ verb", "type": "Verb", "topic": "Ch. 22 — Konsum & Umwelt", "translation": "to harm, to damage", "example_de": "Die Herstellung hat <strong>der Umwelt</strong> weniger <strong>geschadet</strong>.", "example_en": "Manufacturing harmed the environment less."}, {"word": "ablaufen", "article": "", "plural": "separable · ist abgelaufen", "type": "Verb", "topic": "Ch. 22 — Mode & Essen", "translation": "to expire", "example_de": "Wenn das Mindesthaltbarkeitsdatum bald <strong>abläuft</strong>...", "example_en": "When the best-before date is about to expire..."}, {"word": "vermeiden", "article": "", "plural": "inseparable · hat vermieden", "type": "Verb", "topic": "Ch. 22 — Konsum & Umwelt", "translation": "to avoid", "example_de": "Sie wollen Verpackungsmüll <strong>vermeiden</strong>.", "example_en": "They want to avoid packaging waste."}, {"word": "übernehmen", "article": "", "plural": "inseparable · übernimmt, hat übernommen", "type": "Verb", "topic": "Ch. 22 — Konsum & Umwelt", "translation": "to take over, to take charge of", "example_de": "Na klar, das <strong>übernehme</strong> ich.", "example_en": "Of course, I'll take care of that."}, {"word": "ehrenamtlich", "article": "", "plural": "Adjective / Adverb", "type": "Adj. & Adv.", "topic": "Ch. 22 — Repair Café", "translation": "voluntary, unpaid (volunteering)", "example_de": "Wir sind fast 50 <strong>ehrenamtliche</strong> Helferinnen und Helfer.", "example_en": "We are almost 50 volunteer helpers."}, {"word": "kostenlos", "article": "", "plural": "Adjective", "type": "Adj. & Adv.", "topic": "Ch. 22 — Repair Café", "translation": "free of charge", "example_de": "Deshalb ist die Reparatur <strong>kostenlos</strong>.", "example_en": "Therefore, the repair is free of charge."}, {"word": "nachhaltig", "article": "", "plural": "Adjective", "type": "Adj. & Adv.", "topic": "Ch. 22 — Konsum & Umwelt", "translation": "sustainable", "example_de": "Hier sind vier Tipps für einen <strong>nachhaltigen</strong> Umgang mit Kleidung.", "example_en": "Here are four tips for a sustainable approach to clothing."}, {"word": "ungetragen", "article": "", "plural": "Adjective", "type": "Adj. & Adv.", "topic": "Ch. 22 — Mode & Essen", "translation": "unworn", "example_de": "Jedes fünfte Kleidungsstück landet fast <strong>ungetragen</strong> im Müll.", "example_en": "Every fifth piece of clothing ends up in the trash almost unworn."}, {"word": "gebraucht", "article": "", "plural": "Adjective", "type": "Adj. & Adv.", "topic": "Ch. 22 — Mode & Essen", "translation": "secondhand, used", "example_de": "Hilfsorganisationen sammeln <strong>gebrauchte</strong> Kleidung.", "example_en": "Aid organizations collect secondhand clothing."}, {"word": "haltbar", "article": "", "plural": "Adjective", "type": "Adj. & Adv.", "topic": "Ch. 22 — Mode & Essen", "translation": "durable / non-perishable (for food: still good)", "example_de": "Wenn eine Ware nicht mehr lange <strong>haltbar</strong> ist, bleibt sie oft liegen.", "example_en": "When a product doesn't keep much longer, it often stays on the shelf."}, {"word": "im Durchschnitt", "article": "", "plural": "Expression", "type": "Adj. & Adv.", "topic": "Ch. 22 — Konsum & Umwelt", "translation": "on average", "example_de": "Wir kaufen <strong>im Durchschnitt</strong> 60 Kleidungsstücke pro Jahr.", "example_en": "We buy on average 60 pieces of clothing per year."}, {"word": "zu schade für die Tonne", "article": "", "plural": "Expression", "type": "Adj. & Adv.", "topic": "Ch. 22 — Mode & Essen", "translation": "too good for the trash bin", "example_de": "Lebensmittel – <strong>zu schade für die Tonne</strong>!", "example_en": "Food – too good for the trash bin!"}, {"word": "Alltag", "article": "der", "plural": "singular", "type": "Noun", "topic": "Lesson 1 — Podcasts & Handynutzung", "translation": "everyday life", "example_de": "Der Podcast zeigt den <strong>Alltag</strong> in Deutschland.", "example_en": "The podcast shows everyday life in Germany."}, {"word": "Experiment", "article": "das", "plural": "die Experimente", "type": "Noun", "topic": "Lesson 1 — Podcasts & Handynutzung", "translation": "experiment", "example_de": "In der Folge werden spannende <strong>Experimente</strong> erklärt.", "example_en": "Exciting experiments are explained in the episode."}, {"word": "Beziehung", "article": "die", "plural": "die Beziehungen", "type": "Noun", "topic": "Lesson 1 — Podcasts & Handynutzung", "translation": "relationship", "example_de": "Hilfreiche Tipps für <strong>Beziehungen</strong>.", "example_en": "Helpful tips for relationships."}, {"word": "Tote", "article": "der / die", "plural": "die Toten", "type": "Noun", "topic": "Lesson 1 — Podcasts & Handynutzung", "translation": "dead person, deceased, victim", "example_de": "In dem Kriminalfall gab es zwei <strong>Tote</strong>.", "example_en": "There were two victims in the criminal case."}, {"word": "Kriminalfall", "article": "der", "plural": "die Kriminalfälle", "type": "Noun", "topic": "Lesson 1 — Podcasts & Handynutzung", "translation": "criminal case, crime case", "example_de": "Der Podcast erzählt von einem echten <strong>Kriminalfall</strong>.", "example_en": "The podcast tells about a real criminal case."}, {"word": "Patient / Patientin", "article": "der / die", "plural": "die Patienten / Patientinnen", "type": "Noun", "topic": "Lesson 1 — Podcasts & Handynutzung", "translation": "patient", "example_de": "Die Psychologin spricht über ihre <strong>Patienten</strong>.", "example_en": "The psychologist talks about her patients."}, {"word": "Ausdruck", "article": "der", "plural": "die Ausdrücke", "type": "Noun", "topic": "Lesson 1 — Podcasts & Handynutzung", "translation": "expression, phrase", "example_de": "Wir lernen neue deutsche Wörter und <strong>Ausdrücke</strong>.", "example_en": "We are learning new German words and expressions."}, {"word": "Täter / Täterin", "article": "der / die", "plural": "die Täter / Täterinnen", "type": "Noun", "topic": "Lesson 1 — Podcasts & Handynutzung", "translation": "perpetrator, culprit, offender", "example_de": "Die Polizei sucht nach dem <strong>Täter</strong>.", "example_en": "The police are searching for the culprit."}, {"word": "Therapie", "article": "die", "plural": "die Therapien", "type": "Noun", "topic": "Lesson 1 — Podcasts & Handynutzung", "translation": "therapy", "example_de": "Sie erzählt von ihrer Arbeit in der <strong>Therapie</strong>.", "example_en": "She talks about her work in therapy."}, {"word": "Blick (etw. im Blick haben)", "article": "der", "plural": "die Blicke", "type": "Noun", "topic": "Lesson 1 — Podcasts & Handynutzung", "translation": "view, gaze (idiom: to keep track of sth.)", "example_de": "Ich hatte die Uhrzeit nicht im <strong>Blick</strong>.", "example_en": "I lost track of the time."}, {"word": "aufwachen", "article": "", "plural": "separable · ist aufgewacht", "type": "Verb", "topic": "Lesson 1 — Podcasts & Handynutzung", "translation": "to wake up", "example_de": "Deshalb bin ich morgens viel zu spät <strong>aufgewacht</strong>.", "example_en": "That's why I woke up way too late in the morning."}, {"word": "reduzieren", "article": "", "plural": "regular (-ieren) · hat reduziert", "type": "Verb", "topic": "Lesson 1 — Podcasts & Handynutzung", "translation": "to reduce, to cut down", "example_de": "Es ist wichtig, dass man den Konsum <strong>reduziert</strong>.", "example_en": "It is important to reduce consumption."}, {"word": "verbringen", "article": "", "plural": "inseparable · hat verbracht", "type": "Verb", "topic": "Lesson 1 — Podcasts & Handynutzung", "translation": "to spend (time)", "example_de": "Ich habe vor dem Schlafen zu viel Zeit damit <strong>verbracht</strong>.", "example_en": "I spent too much time on it before sleeping."}, {"word": "weglegen", "article": "", "plural": "separable · hat weggelegt", "type": "Verb", "topic": "Lesson 1 — Podcasts & Handynutzung", "translation": "to put away, to set aside", "example_de": "Gestern Abend habe ich das Handy zuerst <strong>weggelegt</strong>.", "example_en": "Last night I put my phone away at first."}, {"word": "abgelenkt", "article": "", "plural": "Adjective (from ablenken)", "type": "Adj. & Adv.", "topic": "Lesson 1 — Podcasts & Handynutzung", "translation": "distracted", "example_de": "Ich kann mich oft nicht konzentrieren und bin <strong>abgelenkt</strong>.", "example_en": "I often can't concentrate and am distracted."}, {"word": "entscheidend", "article": "", "plural": "Adjective (from entscheiden)", "type": "Adj. & Adv.", "topic": "Lesson 1 — Podcasts & Handynutzung", "translation": "decisive, crucial, key", "example_de": "<strong>Entscheidend</strong> ist, wie viel Zeit man mit dem Handy verbringt.", "example_en": "What's crucial is how much time one spends on their phone."}, {"word": "handysüchtig", "article": "", "plural": "Adjective", "type": "Adj. & Adv.", "topic": "Lesson 1 — Podcasts & Handynutzung", "translation": "addicted to one's phone", "example_de": "Wenn man das Handy nicht mehr weglegen kann, ist man vermutlich <strong>handysüchtig</strong>.", "example_en": "If you can no longer put your phone down, you're probably addicted to it."}, {"word": "krass", "article": "", "plural": "Adjective (colloquial)", "type": "Adj. & Adv.", "topic": "Lesson 1 — Podcasts & Handynutzung", "translation": "crazy, extreme, intense", "example_de": "Es ist schon <strong>krass</strong>, wie sehr wir vom Handy abhängig sind.", "example_en": "It's pretty crazy how dependent we are on our phones."}, {"word": "gruselig", "article": "", "plural": "Adjective", "type": "Adj. & Adv.", "topic": "Lesson 1 — Podcasts & Handynutzung", "translation": "creepy, spooky, scary", "example_de": "Manche Kriminalfälle sind wirklich <strong>gruselig</strong>.", "example_en": "Some criminal cases are really creepy."}, {"word": "hilfreich", "article": "", "plural": "Adjective", "type": "Adj. & Adv.", "topic": "Lesson 1 — Podcasts & Handynutzung", "translation": "helpful", "example_de": "Die App ist sehr <strong>hilfreich</strong>.", "example_en": "The app is very helpful."}, {"word": "speziell", "article": "", "plural": "Adjective", "type": "Adj. & Adv.", "topic": "Lesson 1 — Podcasts & Handynutzung", "translation": "specific, particular, special", "example_de": "Informationen über <strong>spezielle</strong> Länder.", "example_en": "Information about specific countries."}, {"word": "zusammenpassen", "article": "", "plural": "separable", "type": "Verb", "topic": "Exercise 3a", "translation": "to fit together, to match", "example_de": "Was <strong>passt zusammen</strong>?", "example_en": "What goes together?"}, {"word": "zuordnen", "article": "", "plural": "separable", "type": "Verb", "topic": "Exercise 3a", "translation": "to match, to assign", "example_de": "<strong>Ordnen</strong> Sie die Sätze <strong>zu</strong>.", "example_en": "Match the sentences."}, {"word": "sich ärgern über", "article": "", "plural": "+ Akk.", "type": "Verb", "topic": "Exercise 3a", "translation": "to get annoyed / angry about", "example_de": "Ich <strong>ärgere mich</strong> wirklich sehr über das schlechte Fernsehprogramm.", "example_en": "I am really very annoyed about the bad TV program."}, {"word": "gehen um (es geht um)", "article": "", "plural": "+ Akk.", "type": "Verb", "topic": "Exercise 3a", "translation": "to be about", "example_de": "In diesem Beitrag <strong>geht es um</strong> die Angst vor Fake News.", "example_en": "This post/report is about the fear of fake news."}, {"word": "sich beschäftigen mit", "article": "", "plural": "+ Dat.", "type": "Verb", "topic": "Exercise 3a", "translation": "to occupy oneself with, to engage with", "example_de": "Wir <strong>beschäftigen uns</strong> gern mit den sozialen Medien.", "example_en": "We like to engage with social media."}, {"word": "sprechen über", "article": "", "plural": "+ Akk.", "type": "Verb", "topic": "Exercise 3a", "translation": "to speak / talk about", "example_de": "Heute <strong>sprechen</strong> wir über das Thema Medien und Mediennutzung.", "example_en": "Today we are talking about the topic of media and media usage."}, {"word": "sich freuen auf", "article": "", "plural": "+ Akk.", "type": "Verb", "topic": "Exercise 3a", "translation": "to look forward to", "example_de": "Er <strong>freut sich</strong> auf das Wochenende.", "example_en": "He is looking forward to the weekend."}, {"word": "Angst haben vor", "article": "", "plural": "+ Dat.", "type": "Verb", "topic": "Exercise 3a", "translation": "to be afraid of", "example_de": "Sie <strong>haben große Angst vor</strong> der Prüfung.", "example_en": "They are very afraid of the exam."}, {"word": "sich interessieren für", "article": "", "plural": "+ Akk.", "type": "Verb", "topic": "Exercise 3a", "translation": "to be interested in", "example_de": "Du <strong>interessierst dich für</strong> Musik.", "example_en": "You are interested in music."}, {"word": "Fragewort", "article": "das", "plural": "die Fragewörter", "type": "Noun", "topic": "Exercise 3a", "translation": "question word", "example_de": "<strong>Das Fragewort</strong> beginnt mit wo(r)-.", "example_en": "The question word begins with wo(r)-."}, {"word": "Präpositionaladverb", "article": "das", "plural": "die Präpositionaladverbien", "type": "Noun", "topic": "Exercise 3a", "translation": "prepositional adverb", "example_de": "<strong>Das Präpositionaladverb</strong> ersetzt ein Nomen.", "example_en": "The prepositional adverb replaces a noun."}, {"word": "Beitrag", "article": "der", "plural": "die Beiträge", "type": "Noun", "topic": "Exercise 3a", "translation": "post, article, report, contribution", "example_de": "In diesem <strong>Beitrag</strong> geht es um Medien.", "example_en": "This post/article is about media."}, {"word": "Angst", "article": "die", "plural": "die Ängste", "type": "Noun", "topic": "Exercise 3a", "translation": "fear, anxiety", "example_de": "Sie haben große <strong>Angst</strong> vor der Prüfung.", "example_en": "They have great fear of the exam."}, {"word": "Thema", "article": "das", "plural": "die Themen", "type": "Noun", "topic": "Exercise 3a", "translation": "topic, subject, theme", "example_de": "Wir sprechen über das <strong>Thema</strong> Mediennutzung.", "example_en": "We are talking about the topic of media usage."}, {"word": "Medium", "article": "das", "plural": "die Medien", "type": "Noun", "topic": "Exercise 3a", "translation": "medium / media", "example_de": "Was kann man auf sozialen <strong>Medien</strong> machen?", "example_en": "What can you do on social media?"}, {"word": "Mediennutzung", "article": "die", "plural": "usually singular", "type": "Noun", "topic": "Exercise 3a", "translation": "media use, media consumption", "example_de": "Heute sprechen wir über Medien und <strong>Mediennutzung</strong>.", "example_en": "Today we are talking about media and media usage."}, {"word": "Musik", "article": "die", "plural": "no plural", "type": "Noun", "topic": "Exercise 3a", "translation": "music", "example_de": "Du interessierst dich für <strong>Musik</strong>.", "example_en": "You are interested in music."}, {"word": "Prüfung", "article": "die", "plural": "die Prüfungen", "type": "Noun", "topic": "Exercise 3a", "translation": "exam, test", "example_de": "Er bereitet sich auf die <strong>Prüfung</strong> vor.", "example_en": "He is preparing for the exam."}, {"word": "Fake News", "article": "die (Pl.)", "plural": "die Fake News", "type": "Noun", "topic": "Exercise 3a", "translation": "fake news", "example_de": "Es geht um die Angst vor <strong>Fake News</strong>.", "example_en": "It is about the fear of fake news."}, {"word": "Fernsehprogramm", "article": "das", "plural": "die Fernsehprogramme", "type": "Noun", "topic": "Exercise 3a", "translation": "TV program, TV lineup", "example_de": "Ich ärgere mich über das schlechte <strong>Fernsehprogramm</strong>.", "example_en": "I am annoyed about the bad TV program."}, {"word": "Wochenende", "article": "das", "plural": "die Wochenenden", "type": "Noun", "topic": "Exercise 3a", "translation": "weekend", "example_de": "Er freut sich auf das <strong>Wochenende</strong>.", "example_en": "He is looking forward to the weekend."}, {"word": "kompakt", "article": "", "plural": "Adjective", "type": "Adj. & Adv.", "topic": "Exercise 3a", "translation": "compact, concise", "example_de": "Grammatik <strong>kompakt</strong>.", "example_en": "Grammar summary / compact grammar."}, {"word": "groß", "article": "", "plural": "Adjective", "type": "Adj. & Adv.", "topic": "Exercise 3a", "translation": "big, great", "example_de": "Sie haben <strong>große</strong> Angst vor der Prüfung.", "example_en": "They are very afraid of the exam."}, {"word": "schlecht", "article": "", "plural": "Adjective", "type": "Adj. & Adv.", "topic": "Exercise 3a", "translation": "bad, poor", "example_de": "Ich ärgere mich über das <strong>schlechte</strong> Fernsehprogramm.", "example_en": "I am annoyed about the bad TV program."}, {"word": "sozial", "article": "", "plural": "Adjective", "type": "Adj. & Adv.", "topic": "Exercise 3a", "translation": "social", "example_de": "Wir beschäftigen uns mit den <strong>sozialen</strong> Medien.", "example_en": "We engage with social media."}, {"word": "wirklich", "article": "", "plural": "Adverb", "type": "Adj. & Adv.", "topic": "Exercise 3a", "translation": "really, truly", "example_de": "Ich ärgere mich <strong>wirklich</strong> sehr.", "example_en": "I am really very annoyed."}, {"word": "sehr", "article": "", "plural": "Adverb", "type": "Adj. & Adv.", "topic": "Exercise 3a", "translation": "very, very much", "example_de": "Das gefällt mir <strong>sehr</strong>.", "example_en": "I like that very much."}, {"word": "gern", "article": "", "plural": "Adverb", "type": "Adj. & Adv.", "topic": "Exercise 3a", "translation": "gladly / like to", "example_de": "Wir beschäftigen uns <strong>gern</strong> mit sozialen Medien.", "example_en": "We like spending time on social media."}, {"word": "heute", "article": "", "plural": "Adverb", "type": "Adj. & Adv.", "topic": "Exercise 3a", "translation": "today", "example_de": "<strong>Heute</strong> sprechen wir über Medien.", "example_en": "Today we are talking about media."}, {"word": "Inhalt", "article": "der", "plural": "die Inhalte", "type": "Noun", "topic": "Lesson 1 — Social Media & Apps", "translation": "content, contents", "example_de": "<strong>Inhalte</strong> mit Freunden teilen.", "example_en": "To share content with friends."}, {"word": "Benutzername", "article": "der", "plural": "die Benutzernamen", "type": "Noun", "topic": "Lesson 1 — Social Media & Apps", "translation": "username", "example_de": "Einen <strong>Benutzernamen</strong> verwenden.", "example_en": "To use a username."}, {"word": "Follower", "article": "der", "plural": "die Follower", "type": "Noun", "topic": "Lesson 1 — Social Media & Apps", "translation": "follower (exception: no -s in plural)", "example_de": "<strong>Follower</strong> von einem Kanal sein.", "example_en": "To be a follower of a channel."}, {"word": "Lieblings-App", "article": "die", "plural": "die Lieblings-Apps", "type": "Noun", "topic": "Lesson 1 — Social Media & Apps", "translation": "favorite app", "example_de": "Meine <strong>Lieblings-App</strong> Nummer 1 ist ...", "example_en": "My number 1 favorite app is ..."}, {"word": "Vermutung", "article": "die", "plural": "die Vermutungen", "type": "Noun", "topic": "Lesson 1 — Social Media & Apps", "translation": "guess, assumption", "example_de": "Sie bestätigen die <strong>Vermutung</strong> oder korrigieren sie.", "example_en": "You confirm the guess or correct it."}, {"word": "Städtetour", "article": "die", "plural": "die Städtetouren", "type": "Noun", "topic": "Lesson 1 — Social Media & Apps", "translation": "city trip, city tour", "example_de": "Ja, genau. Ich liebe <strong>Städtetouren</strong>.", "example_en": "Yes, exactly. I love city trips."}, {"word": "Kursstatistik", "article": "die", "plural": "die Kursstatistiken", "type": "Noun", "topic": "Lesson 1 — Social Media & Apps", "translation": "class statistic / chart", "example_de": "Machen Sie eine <strong>Kursstatistik</strong>.", "example_en": "Create a class statistic."}, {"word": "Handykonsum", "article": "der", "plural": "usually singular", "type": "Noun", "topic": "Lesson 1 — Social Media & Apps", "translation": "phone usage / consumption", "example_de": "Darauf achten, dass der <strong>Handykonsum</strong> nicht zu einer Sucht wird.", "example_en": "Make sure that phone use doesn't become an addiction."}, {"word": "Sucht", "article": "die", "plural": "die Süchte", "type": "Noun", "topic": "Lesson 1 — Social Media & Apps", "translation": "addiction", "example_de": "Ich habe mich noch nicht damit auseinandergesetzt, ob das eine <strong>Sucht</strong> ist.", "example_en": "I haven't dealt with whether that is an addiction yet."}, {"word": "Möglichkeit", "article": "die", "plural": "die Möglichkeiten", "type": "Noun", "topic": "Lesson 1 — Social Media & Apps", "translation": "opportunity, possibility", "example_de": "Der Podcast bietet die <strong>Möglichkeit</strong>, Deutsch zu lernen.", "example_en": "The podcast offers the opportunity to learn German."}, {"word": "kommentieren", "article": "", "plural": "regular", "type": "Verb", "topic": "Lesson 1 — Social Media & Apps", "translation": "to comment on", "example_de": "Einen Beitrag <strong>kommentieren</strong>.", "example_en": "To comment on a post."}, {"word": "teilen / sharen", "article": "", "plural": "regular", "type": "Verb", "topic": "Lesson 1 — Social Media & Apps", "translation": "to share", "example_de": "Inhalte mit Freunden <strong>teilen</strong>.", "example_en": "To share content with friends."}, {"word": "verwenden", "article": "", "plural": "formal for benutzen", "type": "Verb", "topic": "Lesson 1 — Social Media & Apps", "translation": "to use", "example_de": "Einen Benutzernamen <strong>verwenden</strong>.", "example_en": "To use a username."}, {"word": "erstellen", "article": "", "plural": "inseparable", "type": "Verb", "topic": "Lesson 1 — Social Media & Apps", "translation": "to create", "example_de": "Einen Beitrag <strong>erstellen</strong> und posten.", "example_en": "To create and post an entry."}, {"word": "folgen", "article": "", "plural": "+ Dat.", "type": "Verb", "topic": "Lesson 1 — Social Media & Apps", "translation": "to follow", "example_de": "Einem Freund auf Instagram <strong>folgen</strong>.", "example_en": "To follow a friend on Instagram."}, {"word": "vermuten", "article": "", "plural": "regular", "type": "Verb", "topic": "Lesson 1 — Social Media & Apps", "translation": "to suppose, to guess", "example_de": "Ich <strong>vermute</strong>, dass du gern reist.", "example_en": "I suppose that you like to travel."}, {"word": "bestätigen", "article": "", "plural": "inseparable", "type": "Verb", "topic": "Lesson 1 — Social Media & Apps", "translation": "to confirm", "example_de": "Sie <strong>bestätigen</strong> die Vermutung.", "example_en": "You confirm the guess."}, {"word": "korrigieren", "article": "", "plural": "regular", "type": "Verb", "topic": "Lesson 1 — Social Media & Apps", "translation": "to correct", "example_de": "Oder Sie <strong>korrigieren</strong> sie.", "example_en": "Or you correct it."}, {"word": "tauschen", "article": "", "plural": "regular", "type": "Verb", "topic": "Lesson 1 — Social Media & Apps", "translation": "to swap, to exchange", "example_de": "<strong>Tauschen</strong> Sie dann die Rollen.", "example_en": "Then switch roles."}, {"word": "nachkochen", "article": "", "plural": "separable", "type": "Verb", "topic": "Lesson 1 — Social Media & Apps", "translation": "to cook from / recreate a recipe", "example_de": "Die Rezepte <strong>koche</strong> ich gern mit meiner Freundin <strong>nach</strong>.", "example_en": "I like recreating the recipes with my friend."}, {"word": "weitergeben", "article": "", "plural": "separable (weiterzugeben)", "type": "Verb", "topic": "Lesson 1 — Social Media & Apps", "translation": "to pass on", "example_de": "Die Idee ist, Informationen <strong>weiterzugeben</strong>.", "example_en": "The idea is to pass on information."}, {"word": "erfahren", "article": "", "plural": "inseparable", "type": "Verb", "topic": "Lesson 1 — Social Media & Apps", "translation": "to find out, to learn about", "example_de": "Viele finden es interessant, mehr über Psychologie zu <strong>erfahren</strong>.", "example_en": "Many find it interesting to find out more about psychology."}, {"word": "beliebt", "article": "", "plural": "Adjective", "type": "Adj. & Adv.", "topic": "Lesson 1 — Social Media & Apps", "translation": "popular (am beliebtesten = most popular)", "example_de": "Welche Apps sind am <strong>beliebtesten</strong>?", "example_en": "Which apps are the most popular?"}, {"word": "vermutlich", "article": "", "plural": "Adverb", "type": "Adj. & Adv.", "topic": "Lesson 1 — Social Media & Apps", "translation": "presumably, probably", "example_de": "<strong>Vermutlich</strong> kochst du gern.", "example_en": "Presumably you like to cook."}, {"word": "tatsächlich", "article": "", "plural": "Adverb", "type": "Adj. & Adv.", "topic": "Lesson 1 — Social Media & Apps", "translation": "actually, really", "example_de": "Wie man das Handy <strong>tatsächlich</strong> verwendet.", "example_en": "How one actually uses their phone."}];
+    const vocabTbody = document.getElementById("vocabTableBody");
+    const vocabEmptyState = document.getElementById("vocabEmptyState");
+    const vocabSearchInput = document.getElementById("vocabSearchInput");
+    const vocabTopicSelect = document.getElementById("vocabTopicSelect");
+    const vocabCountDisplay = document.getElementById("vocabCountDisplay");
+    const vocabFilterButtons = document.querySelectorAll(".vocab-filter-btn");
+
+    let activeVocabType = "all";
+    let activeVocabTopic = "all";
+
+    function getArticleBadge(article) {
+      if (!article) return "";
+      if (article === "der") return '<span class="art art-der">der</span>';
+      if (article === "die") return '<span class="art art-die">die</span>';
+      if (article === "das") return '<span class="art art-das">das</span>';
+      return `<span class="art art-pl">${article}</span>`;
+    }
+
+    function getTypeBadge(type) {
+      if (type === "Noun") return '<span class="type-badge type-noun">Noun</span>';
+      if (type === "Verb") return '<span class="type-badge type-verb">Verb</span>';
+      return '<span class="type-badge type-adj">Adj. &amp; Adv.</span>';
+    }
+
+    function renderVocabTable() {
+      const query = vocabSearchInput.value.trim().toLowerCase();
+
+      const filtered = vocabData.filter(item => {
+        if (activeVocabType !== "all" && item.type !== activeVocabType) return false;
+        if (activeVocabTopic !== "all" && item.topic !== activeVocabTopic) return false;
+
+        if (query) {
+          const haystack = (
+            item.article + " " +
+            item.word + " " +
+            item.plural + " " +
+            item.type + " " +
+            item.topic + " " +
+            item.translation + " " +
+            item.example_de.replace(/<[^>]+>/g, "") + " " +
+            item.example_en
+          ).toLowerCase();
+          return haystack.includes(query);
+        }
+        return true;
+      });
+
+      vocabCountDisplay.textContent = `Showing ${filtered.length} of ${vocabData.length} vocabulary items`;
+
+      if (filtered.length === 0) {
+        vocabTbody.innerHTML = "";
+        vocabEmptyState.style.display = "block";
+        return;
+      }
+
+      vocabEmptyState.style.display = "none";
+      vocabTbody.innerHTML = filtered.map(item => {
+        const artHtml = getArticleBadge(item.article);
+        const metaHtml = item.plural ? `<span class="word-meta">${item.plural}</span>` : "";
+        return `
+          <tr>
+            <td class="verb-cell">
+              ${artHtml}${item.word}
+              ${metaHtml}
+              <span class="topic-tag">${item.topic}</span>
+            </td>
+            <td>${getTypeBadge(item.type)}</td>
+            <td>${item.translation}</td>
+            <td>
+              <div class="example-de">${item.example_de}</div>
+              <div class="example-en">${item.example_en}</div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    vocabSearchInput.addEventListener("input", renderVocabTable);
+    vocabTopicSelect.addEventListener("change", (e) => { activeVocabTopic = e.target.value; renderVocabTable(); });
+    vocabFilterButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        vocabFilterButtons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeVocabType = btn.dataset.vfilter;
+        renderVocabTable();
+      });
+    });
+
+    renderVocabTable();
+
     // Verb table logic
-    const verbsData = [{"verb": "abhängen von", "case": "Dativ", "prep": "von", "da_wo": "davon / wovon", "translation": "to depend on", "example_de": "Unser Ausflug hängt <strong>vom Wetter</strong> ab.", "example_en": "Our trip depends on the weather.", "from_sheet": false}, {"verb": "achten auf", "case": "Akkusativ", "prep": "auf", "da_wo": "darauf / worauf", "translation": "to pay attention to, to make sure", "example_de": "Wir sollten <strong>darauf achten</strong>, dass der Handykonsum nicht zu einer Sucht wird.", "example_en": "We should make sure that phone use doesn't become an addiction.", "from_sheet": true}, {"verb": "anfangen mit", "case": "Dativ", "prep": "mit", "da_wo": "damit / womit", "translation": "to start / begin with", "example_de": "Wann fängst du <strong>mit dem neuen Projekt</strong> an?", "example_en": "When are you starting the new project?", "from_sheet": false}, {"verb": "Angst haben vor", "case": "Dativ", "prep": "vor", "da_wo": "davor / wovor", "translation": "to be afraid of", "example_de": "Viele Leute haben Angst <strong>vor der nächsten Prüfung</strong>.", "example_en": "Many people are afraid of the next exam.", "from_sheet": false}, {"verb": "antworten auf", "case": "Akkusativ", "prep": "auf", "da_wo": "darauf / worauf", "translation": "to answer, to reply to", "example_de": "Er hat sofort <strong>auf meine E-Mail</strong> geantwortet.", "example_en": "He replied to my email immediately.", "from_sheet": false}, {"verb": "arbeiten an", "case": "Dativ", "prep": "an", "da_wo": "daran / woran", "translation": "to work on", "example_de": "Das Team arbeitet gerade <strong>an einer neuen Lösung</strong>.", "example_en": "The team is currently working on a new solution.", "from_sheet": false}, {"verb": "sich ärgern über", "case": "Akkusativ", "prep": "über", "da_wo": "darüber / worüber", "translation": "to get annoyed / angry about", "example_de": "Ich ärgere mich oft <strong>über die Verspätungen</strong> der Bahn.", "example_en": "I often get annoyed about the train delays.", "from_sheet": false}, {"verb": "aufhören mit", "case": "Dativ", "prep": "mit", "da_wo": "damit / womit", "translation": "to stop (doing something)", "example_de": "Er möchte endlich <strong>mit dem Rauchen</strong> aufhören.", "example_en": "He finally wants to stop smoking.", "from_sheet": false}, {"verb": "aufpassen auf", "case": "Akkusativ", "prep": "auf", "da_wo": "darauf / worauf", "translation": "to look after, to watch out for", "example_de": "Kannst du heute Abend <strong>auf meinen Hund</strong> aufpassen?", "example_en": "Can you look after my dog tonight?", "from_sheet": false}, {"verb": "sich auseinandersetzen mit", "case": "Dativ", "prep": "mit", "da_wo": "damit / womit", "translation": "to deal with, to engage critically with", "example_de": "Ich habe mich noch nicht <strong>damit auseinandergesetzt</strong>, ob das eine Sucht ist.", "example_en": "I haven't dealt with whether that is an addiction yet.", "from_sheet": true}, {"verb": "sich bedanken bei", "case": "Dativ", "prep": "bei", "da_wo": "— (people: bei wem)", "translation": "to thank (someone)", "example_de": "Ich möchte mich herzlich <strong>bei meiner Lehrerin</strong> bedanken.", "example_en": "I would like to warmly thank my teacher.", "from_sheet": false}, {"verb": "sich bedanken für", "case": "Akkusativ", "prep": "für", "da_wo": "dafür / wofür", "translation": "to thank for (something)", "example_de": "Sie hat sich <strong>für das schöne Geschenk</strong> bedankt.", "example_en": "She said thank you for the lovely gift.", "from_sheet": false}, {"verb": "beitragen zu", "case": "Dativ", "prep": "zu", "da_wo": "dazu / wozu", "translation": "to contribute to", "example_de": "Jeder kann etwas <strong>zum Umweltschutz</strong> beitragen.", "example_en": "Everyone can contribute something to environmental protection.", "from_sheet": false}, {"verb": "sich bemühen um", "case": "Akkusativ", "prep": "um", "da_wo": "darum / worum", "translation": "to make an effort for, to strive for", "example_de": "Er bemüht sich sehr <strong>um ein Praktikum</strong> in Berlin.", "example_en": "He is trying hard to get an internship in Berlin.", "from_sheet": false}, {"verb": "sich beschäftigen mit", "case": "Dativ", "prep": "mit", "da_wo": "damit / womit", "translation": "to occupy oneself with, to study/work on", "example_de": "In diesem Kurs beschäftigen wir uns <strong>mit deutscher Geschichte</strong>.", "example_en": "In this course, we are studying German history.", "from_sheet": false}, {"verb": "sich beschweren bei", "case": "Dativ", "prep": "bei", "da_wo": "— (people: bei wem)", "translation": "to complain to (someone)", "example_de": "Der Gast hat sich <strong>beim Manager</strong> beschwert.", "example_en": "The guest complained to the manager.", "from_sheet": false}, {"verb": "sich beschweren über", "case": "Akkusativ", "prep": "über", "da_wo": "darüber / worüber", "translation": "to complain about (something)", "example_de": "Die Nachbarn beschweren sich <strong>über die laute Musik</strong>.", "example_en": "The neighbors are complaining about the loud music.", "from_sheet": false}, {"verb": "bestehen auf", "case": "Dativ", "prep": "auf", "da_wo": "darauf / worauf", "translation": "to insist on", "example_de": "Die Kundin besteht <strong>auf einer schriftlichen Bestätigung</strong>.", "example_en": "The customer insists on a written confirmation.", "from_sheet": false}, {"verb": "bestehen aus", "case": "Dativ", "prep": "aus", "da_wo": "daraus / woraus", "translation": "to consist of", "example_de": "Die Prüfung besteht <strong>aus vier Teilen</strong>.", "example_en": "The exam consists of four parts.", "from_sheet": false}, {"verb": "sich bewerben um", "case": "Akkusativ", "prep": "um", "da_wo": "darum / worum", "translation": "to apply for (a job/position)", "example_de": "Sie bewirbt sich <strong>um die Stelle</strong> als Projektmanagerin.", "example_en": "She is applying for the position of project manager.", "from_sheet": false}, {"verb": "bitten um", "case": "Akkusativ", "prep": "um", "da_wo": "darum / worum", "translation": "to ask for, to request", "example_de": "Darf ich dich <strong>um einen Gefallen</strong> bitten?", "example_en": "May I ask you for a favor?", "from_sheet": false}, {"verb": "danken für", "case": "Akkusativ", "prep": "für", "da_wo": "dafür / wofür", "translation": "to thank for", "example_de": "Ich danke dir herzlich <strong>für deine schnelle Hilfe</strong>.", "example_en": "I thank you warmly for your quick help.", "from_sheet": false}, {"verb": "denken an", "case": "Akkusativ", "prep": "an", "da_wo": "daran / woran", "translation": "to think of / remember to", "example_de": "Denk bitte <strong>an deinen Reisepass</strong>!", "example_en": "Please remember your passport!", "from_sheet": false}, {"verb": "diskutieren über", "case": "Akkusativ", "prep": "über", "da_wo": "darüber / worüber", "translation": "to discuss (a topic)", "example_de": "Wir diskutieren im Unterricht <strong>über soziale Medien</strong>.", "example_en": "We are discussing social media in class.", "from_sheet": false}, {"verb": "einladen zu", "case": "Dativ", "prep": "zu", "da_wo": "dazu / wozu", "translation": "to invite to", "example_de": "Anna hat mich <strong>zu ihrer Geburtstagsparty</strong> eingeladen.", "example_en": "Anna invited me to her birthday party.", "from_sheet": false}, {"verb": "sich entscheiden für", "case": "Akkusativ", "prep": "für", "da_wo": "dafür / wofür", "translation": "to decide on / choose", "example_de": "Wir haben uns <strong>für die rote Couch</strong> entschieden.", "example_en": "We decided on the red couch.", "from_sheet": false}, {"verb": "sich entschuldigen bei", "case": "Dativ", "prep": "bei", "da_wo": "— (people: bei wem)", "translation": "to apologize to (someone)", "example_de": "Er hat sich sofort <strong>bei seinem Kollegen</strong> entschuldigt.", "example_en": "He apologized to his colleague immediately.", "from_sheet": false}, {"verb": "sich entschuldigen für", "case": "Akkusativ", "prep": "für", "da_wo": "dafür / wofür", "translation": "to apologize for (something)", "example_de": "Ich entschuldige mich <strong>für die Verspätung</strong>.", "example_en": "I apologize for the delay.", "from_sheet": false}, {"verb": "sich erinnern an", "case": "Akkusativ", "prep": "an", "da_wo": "daran / woran", "translation": "to remember", "example_de": "Kannst du dich noch <strong>an unseren ersten Urlaub</strong> erinnern?", "example_en": "Can you still remember our first vacation?", "from_sheet": false}, {"verb": "erzählen von", "case": "Dativ", "prep": "von", "da_wo": "davon / wovon", "translation": "to tell about", "example_de": "Mein Großvater erzählt gern <strong>von seiner Kindheit</strong>.", "example_en": "My grandfather likes to tell stories about his childhood.", "from_sheet": false}, {"verb": "fragen nach", "case": "Dativ", "prep": "nach", "da_wo": "danach / wonach", "translation": "to ask about / ask for", "example_de": "Die Touristin fragt <strong>nach dem Weg</strong> zum Bahnhof.", "example_en": "The tourist asks for the way to the train station.", "from_sheet": false}, {"verb": "sich freuen auf", "case": "Akkusativ", "prep": "auf", "da_wo": "darauf / worauf", "translation": "to look forward to (future event)", "example_de": "Die Rezepte koche ich gern nach. <strong>Darauf</strong> freuen wir uns immer.", "example_en": "I like recreating the recipes. We always look forward to it.", "from_sheet": true}, {"verb": "sich freuen über", "case": "Akkusativ", "prep": "über", "da_wo": "darüber / worüber", "translation": "to be happy about (present/past event)", "example_de": "Ich freue mich sehr <strong>über die gute Note</strong>.", "example_en": "I am very happy about the good grade.", "from_sheet": false}, {"verb": "gehen um", "case": "Akkusativ", "prep": "um", "da_wo": "darum / worum", "translation": "to be about (used with 'es')", "example_de": "<strong>Worum</strong> geht es denn? – Es geht <strong>um eine ungewöhnliche Freundschaft</strong>.", "example_en": "What is it about? – It is about an unusual friendship.", "from_sheet": true}, {"verb": "gehören zu", "case": "Dativ", "prep": "zu", "da_wo": "dazu / wozu", "translation": "to belong to, to be part of", "example_de": "Sport gehört <strong>zu meinem Alltag</strong>.", "example_en": "Sports are part of my daily routine.", "from_sheet": false}, {"verb": "sich gewöhnen an", "case": "Akkusativ", "prep": "an", "da_wo": "daran / woran", "translation": "to get used to", "example_de": "Viele Menschen haben sich <strong>daran gewöhnt</strong>, das Handy immer dabei zu haben.", "example_en": "Many people have gotten used to always having their phone with them.", "from_sheet": true}, {"verb": "glauben an", "case": "Akkusativ", "prep": "an", "da_wo": "daran / woran", "translation": "to believe in", "example_de": "Ich glaube fest <strong>an den Erfolg</strong> unserer Idee.", "example_en": "I firmly believe in the success of our idea.", "from_sheet": false}, {"verb": "gratulieren zu", "case": "Dativ", "prep": "zu", "da_wo": "dazu / wozu", "translation": "to congratulate on", "example_de": "Wir gratulieren dir herzlich <strong>zum Geburtstag</strong>!", "example_en": "We warmly congratulate you on your birthday!", "from_sheet": false}, {"verb": "halten von", "case": "Dativ", "prep": "von", "da_wo": "davon / wovon", "translation": "to think of / have an opinion of", "example_de": "Was hältst du <strong>von diesem neuen Restaurant</strong>?", "example_en": "What do you think of this new restaurant?", "from_sheet": false}, {"verb": "helfen bei", "case": "Dativ", "prep": "bei", "da_wo": "dabei / wobei", "translation": "to help with", "example_de": "Kannst du mir <strong>beim Umzug</strong> helfen?", "example_en": "Can you help me with moving house?", "from_sheet": false}, {"verb": "sich informieren über", "case": "Akkusativ", "prep": "über", "da_wo": "darüber / worüber", "translation": "to inform oneself about, to find out about", "example_de": "<strong>Worüber</strong> informieren Sie sich, wenn Sie fernsehen?", "example_en": "What do you inform yourself about when you watch TV?", "from_sheet": true}, {"verb": "sich interessieren für", "case": "Akkusativ", "prep": "für", "da_wo": "dafür / wofür", "translation": "to be interested in", "example_de": "Ich liebe Mode. <strong>Dafür</strong> interessiere ich mich besonders.", "example_en": "I love fashion. I am especially interested in it.", "from_sheet": true}, {"verb": "kämpfen gegen", "case": "Akkusativ", "prep": "gegen", "da_wo": "dagegen / wogegen", "translation": "to fight against", "example_de": "Die Organisation kämpft <strong>gegen den Klimawandel</strong>.", "example_en": "The organization is fighting against climate change.", "from_sheet": false}, {"verb": "sich konzentrieren auf", "case": "Akkusativ", "prep": "auf", "da_wo": "darauf / worauf", "translation": "to concentrate on", "example_de": "Bitte sei leise, ich muss mich <strong>auf meine Arbeit</strong> konzentrieren.", "example_en": "Please be quiet, I need to concentrate on my work.", "from_sheet": false}, {"verb": "sich kümmern um", "case": "Akkusativ", "prep": "um", "da_wo": "darum / worum", "translation": "to take care of", "example_de": "Wer kümmert sich im Urlaub <strong>um die Pflanzen</strong>?", "example_en": "Who takes care of the plants during vacation?", "from_sheet": false}, {"verb": "lachen über", "case": "Akkusativ", "prep": "über", "da_wo": "darüber / worüber", "translation": "to laugh about / at", "example_de": "Alle haben laut <strong>über seinen Witz</strong> gelacht.", "example_en": "Everyone laughed loudly at his joke.", "from_sheet": false}, {"verb": "leiden an", "case": "Dativ", "prep": "an", "da_wo": "daran / woran", "translation": "to suffer from (an illness)", "example_de": "Im Frühling leiden viele Menschen <strong>an einer Allergie</strong>.", "example_en": "In spring, many people suffer from an allergy.", "from_sheet": false}, {"verb": "nachdenken über", "case": "Akkusativ", "prep": "über", "da_wo": "darüber / worüber", "translation": "to think about, to reflect on", "example_de": "Daher sollte man immer <strong>darüber nachdenken</strong>, wie man das Handy verwendet.", "example_en": "Therefore, one should always think about how one uses their phone.", "from_sheet": true}, {"verb": "nutzen für", "case": "Akkusativ", "prep": "für", "da_wo": "dafür / wofür", "translation": "to use for", "example_de": "<strong>Wofür</strong> nutzen Sie soziale Medien?", "example_en": "What do you use social media for?", "from_sheet": true}, {"verb": "passen zu", "case": "Dativ", "prep": "zu", "da_wo": "dazu / wozu", "translation": "to match / go well with", "example_de": "Diese Schuhe passen perfekt <strong>zu deinem Kleid</strong>.", "example_en": "These shoes match your dress perfectly.", "from_sheet": false}, {"verb": "reagieren auf", "case": "Akkusativ", "prep": "auf", "da_wo": "darauf / worauf", "translation": "to react to", "example_de": "Wie hat dein Chef <strong>auf die Nachricht</strong> reagiert?", "example_en": "How did your boss react to the news?", "from_sheet": false}, {"verb": "rechnen mit", "case": "Dativ", "prep": "mit", "da_wo": "damit / womit", "translation": "to expect / count on", "example_de": "Morgen müssen wir <strong>mit starkem Regen</strong> rechnen.", "example_en": "Tomorrow we have to expect heavy rain.", "from_sheet": false}, {"verb": "riechen nach", "case": "Dativ", "prep": "nach", "da_wo": "danach / wonach", "translation": "to smell like", "example_de": "In der Küche riecht es wunderbar <strong>nach frischem Kaffee</strong>.", "example_en": "It smells wonderfully like fresh coffee in the kitchen.", "from_sheet": false}, {"verb": "schützen vor", "case": "Dativ", "prep": "vor", "da_wo": "davor / wovor", "translation": "to protect from", "example_de": "Sonnencreme schützt die Haut <strong>vor der Sonne</strong>.", "example_en": "Sunscreen protects the skin from the sun.", "from_sheet": false}, {"verb": "sorgen für", "case": "Akkusativ", "prep": "für", "da_wo": "dafür / wofür", "translation": "to care for / provide for / ensure", "example_de": "Gute Musik sorgt <strong>für eine tolle Stimmung</strong>.", "example_en": "Good music ensures a great atmosphere.", "from_sheet": false}, {"verb": "sprechen mit", "case": "Dativ", "prep": "mit", "da_wo": "— (people: mit wem)", "translation": "to speak / talk with (someone)", "example_de": "Ich muss dringend <strong>mit dem Arzt</strong> sprechen.", "example_en": "I urgently need to speak with the doctor.", "from_sheet": false}, {"verb": "sprechen über", "case": "Akkusativ", "prep": "über", "da_wo": "darüber / worüber", "translation": "to speak / talk about (something)", "example_de": "<strong>Worüber</strong> sprecht ihr gerade? – Wir sprechen <strong>über den Urlaub</strong>.", "example_en": "What are you talking about right now? – We are talking about the vacation.", "from_sheet": false}, {"verb": "suchen nach", "case": "Dativ", "prep": "nach", "da_wo": "danach / wonach", "translation": "to search / look for", "example_de": "Er sucht schon seit Monaten <strong>nach einer Wohnung</strong>.", "example_en": "He has been looking for an apartment for months.", "from_sheet": false}, {"verb": "teilnehmen an", "case": "Dativ", "prep": "an", "da_wo": "daran / woran", "translation": "to participate in, to take part in", "example_de": "Nimmst du nächste Woche <strong>an dem Workshop</strong> teil?", "example_en": "Are you participating in the workshop next week?", "from_sheet": false}, {"verb": "telefonieren mit", "case": "Dativ", "prep": "mit", "da_wo": "— (people: mit wem)", "translation": "to be on the phone with", "example_de": "Sonntags telefoniere ich immer <strong>mit meinen Eltern</strong>.", "example_en": "On Sundays I always talk on the phone with my parents.", "from_sheet": false}, {"verb": "träumen von", "case": "Dativ", "prep": "von", "da_wo": "davon / wovon", "translation": "to dream of / about", "example_de": "Viele Menschen träumen <strong>von einer Weltreise</strong>.", "example_en": "Many people dream of a trip around the world.", "from_sheet": false}, {"verb": "sich verabschieden von", "case": "Dativ", "prep": "von", "da_wo": "davon / wovon (people: von wem)", "translation": "to say goodbye to", "example_de": "Vor der Abreise verabschiedete sie sich <strong>von allen Freunden</strong>.", "example_en": "Before leaving, she said goodbye to all her friends.", "from_sheet": false}, {"verb": "vergleichen mit", "case": "Dativ", "prep": "mit", "da_wo": "damit / womit", "translation": "to compare with", "example_de": "Man sollte die Preise vor dem Kauf <strong>mit anderen Angeboten</strong> vergleichen.", "example_en": "One should compare the prices with other offers before buying.", "from_sheet": false}, {"verb": "sich verlassen auf", "case": "Akkusativ", "prep": "auf", "da_wo": "darauf / worauf", "translation": "to rely on", "example_de": "Du kannst dich immer <strong>auf meine Unterstützung</strong> verlassen.", "example_en": "You can always rely on my support.", "from_sheet": false}, {"verb": "sich verlieben in", "case": "Akkusativ", "prep": "in", "da_wo": "darin / worin (people: in wen)", "translation": "to fall in love with", "example_de": "Sie hat sich sofort <strong>in die kleine Stadt</strong> verliebt.", "example_en": "She fell in love with the small town immediately.", "from_sheet": false}, {"verb": "verzichten auf", "case": "Akkusativ", "prep": "auf", "da_wo": "darauf / worauf", "translation": "to do without, to give up", "example_de": "Morgens kann ich nicht <strong>auf meinen Kaffee</strong> verzichten.", "example_en": "In the morning I cannot do without my coffee.", "from_sheet": false}, {"verb": "sich vorbereiten auf", "case": "Akkusativ", "prep": "auf", "da_wo": "darauf / worauf", "translation": "to prepare for", "example_de": "Wir bereiten uns intensiv <strong>auf das Vorstellungsgespräch</strong> vor.", "example_en": "We are preparing intensively for the job interview.", "from_sheet": false}, {"verb": "warnen vor", "case": "Dativ", "prep": "vor", "da_wo": "davor / wovor", "translation": "to warn about / against", "example_de": "Der Wetterdienst warnt <strong>vor einem starken Sturm</strong>.", "example_en": "The weather service is warning about a strong storm.", "from_sheet": false}, {"verb": "warten auf", "case": "Akkusativ", "prep": "auf", "da_wo": "darauf / worauf", "translation": "to wait for", "example_de": "Ich warte schon seit zwanzig Minuten <strong>auf den Bus</strong>.", "example_en": "I have been waiting for the bus for twenty minutes already.", "from_sheet": false}, {"verb": "sich wundern über", "case": "Akkusativ", "prep": "über", "da_wo": "darüber / worüber", "translation": "to be surprised / amazed at", "example_de": "Ich wundere mich <strong>über seine plötzliche Entscheidung</strong>.", "example_en": "I am surprised at his sudden decision.", "from_sheet": false}, {"verb": "zweifeln an", "case": "Dativ", "prep": "an", "da_wo": "daran / woran", "translation": "to doubt", "example_de": "Niemand zweifelt <strong>an seiner Ehrlichkeit</strong>.", "example_en": "Nobody doubts his honesty.", "from_sheet": false}];
+    const verbsData = [{"verb": "abhängen von", "case": "Dativ", "prep": "von", "da_wo": "davon / wovon", "translation": "to depend on", "example_de": "Unser Ausflug hängt <strong>vom Wetter</strong> ab.", "example_en": "Our trip depends on the weather.", "from_sheet": false}, {"verb": "achten auf", "case": "Akkusativ", "prep": "auf", "da_wo": "darauf / worauf", "translation": "to pay attention to, to make sure", "example_de": "Wir sollten <strong>darauf achten</strong>, dass der Handykonsum nicht zu einer Sucht wird.", "example_en": "We should make sure that phone use doesn't become an addiction.", "from_sheet": true}, {"verb": "anfangen mit", "case": "Dativ", "prep": "mit", "da_wo": "damit / womit", "translation": "to start / begin with", "example_de": "Wann fängst du <strong>mit dem neuen Projekt</strong> an?", "example_en": "When are you starting the new project?", "from_sheet": false}, {"verb": "Angst haben vor", "case": "Dativ", "prep": "vor", "da_wo": "davor / wovor", "translation": "to be afraid of", "example_de": "Viele Leute haben Angst <strong>vor der nächsten Prüfung</strong>.", "example_en": "Many people are afraid of the next exam.", "from_sheet": true}, {"verb": "antworten auf", "case": "Akkusativ", "prep": "auf", "da_wo": "darauf / worauf", "translation": "to answer, to reply to", "example_de": "Er hat sofort <strong>auf meine E-Mail</strong> geantwortet.", "example_en": "He replied to my email immediately.", "from_sheet": false}, {"verb": "arbeiten an", "case": "Dativ", "prep": "an", "da_wo": "daran / woran", "translation": "to work on", "example_de": "Das Team arbeitet gerade <strong>an einer neuen Lösung</strong>.", "example_en": "The team is currently working on a new solution.", "from_sheet": false}, {"verb": "sich ärgern über", "case": "Akkusativ", "prep": "über", "da_wo": "darüber / worüber", "translation": "to get annoyed / angry about", "example_de": "Immer mehr Menschen ärgern sich <strong>über diese Verschwendung</strong>.", "example_en": "More and more people are getting annoyed about this waste.", "from_sheet": true}, {"verb": "aufhören mit", "case": "Dativ", "prep": "mit", "da_wo": "damit / womit", "translation": "to stop (doing something)", "example_de": "Er möchte endlich <strong>mit dem Rauchen</strong> aufhören.", "example_en": "He finally wants to stop smoking.", "from_sheet": false}, {"verb": "aufpassen auf", "case": "Akkusativ", "prep": "auf", "da_wo": "darauf / worauf", "translation": "to look after, to watch out for", "example_de": "Kannst du heute Abend <strong>auf meinen Hund</strong> aufpassen?", "example_en": "Can you look after my dog tonight?", "from_sheet": false}, {"verb": "sich auseinandersetzen mit", "case": "Dativ", "prep": "mit", "da_wo": "damit / womit", "translation": "to deal with, to engage critically with", "example_de": "Ich habe mich noch nicht <strong>damit auseinandergesetzt</strong>, ob das eine Sucht ist.", "example_en": "I haven't dealt with whether that is an addiction yet.", "from_sheet": true}, {"verb": "sich bedanken bei", "case": "Dativ", "prep": "bei", "da_wo": "— (people: bei wem)", "translation": "to thank (someone)", "example_de": "Ich möchte mich herzlich <strong>bei meiner Lehrerin</strong> bedanken.", "example_en": "I would like to warmly thank my teacher.", "from_sheet": false}, {"verb": "sich bedanken für", "case": "Akkusativ", "prep": "für", "da_wo": "dafür / wofür", "translation": "to thank for (something)", "example_de": "Sie hat sich <strong>für das schöne Geschenk</strong> bedankt.", "example_en": "She said thank you for the lovely gift.", "from_sheet": false}, {"verb": "beitragen zu", "case": "Dativ", "prep": "zu", "da_wo": "dazu / wozu", "translation": "to contribute to", "example_de": "Jeder kann etwas <strong>zum Umweltschutz</strong> beitragen.", "example_en": "Everyone can contribute something to environmental protection.", "from_sheet": false}, {"verb": "sich bemühen um", "case": "Akkusativ", "prep": "um", "da_wo": "darum / worum", "translation": "to make an effort for, to strive for", "example_de": "Er bemüht sich sehr <strong>um ein Praktikum</strong> in Berlin.", "example_en": "He is trying hard to get an internship in Berlin.", "from_sheet": false}, {"verb": "sich beschäftigen mit", "case": "Dativ", "prep": "mit", "da_wo": "damit / womit", "translation": "to occupy oneself with, to study/work on", "example_de": "Wir beschäftigen uns gern <strong>mit den sozialen Medien</strong>.", "example_en": "We like to engage with / spend time on social media.", "from_sheet": true}, {"verb": "sich beschweren bei", "case": "Dativ", "prep": "bei", "da_wo": "— (people: bei wem)", "translation": "to complain to (someone)", "example_de": "Der Gast hat sich <strong>beim Manager</strong> beschwert.", "example_en": "The guest complained to the manager.", "from_sheet": false}, {"verb": "sich beschweren über", "case": "Akkusativ", "prep": "über", "da_wo": "darüber / worüber", "translation": "to complain about (something)", "example_de": "Die Nachbarn beschweren sich <strong>über die laute Musik</strong>.", "example_en": "The neighbors are complaining about the loud music.", "from_sheet": false}, {"verb": "bestehen auf", "case": "Dativ", "prep": "auf", "da_wo": "darauf / worauf", "translation": "to insist on", "example_de": "Die Kundin besteht <strong>auf einer schriftlichen Bestätigung</strong>.", "example_en": "The customer insists on a written confirmation.", "from_sheet": false}, {"verb": "bestehen aus", "case": "Dativ", "prep": "aus", "da_wo": "daraus / woraus", "translation": "to consist of", "example_de": "Die Prüfung besteht <strong>aus vier Teilen</strong>.", "example_en": "The exam consists of four parts.", "from_sheet": false}, {"verb": "sich bewerben um", "case": "Akkusativ", "prep": "um", "da_wo": "darum / worum", "translation": "to apply for (a job/position)", "example_de": "Sie bewirbt sich <strong>um die Stelle</strong> als Projektmanagerin.", "example_en": "She is applying for the position of project manager.", "from_sheet": false}, {"verb": "bitten um", "case": "Akkusativ", "prep": "um", "da_wo": "darum / worum", "translation": "to ask for, to request", "example_de": "Darf ich dich <strong>um einen Gefallen</strong> bitten?", "example_en": "May I ask you for a favor?", "from_sheet": false}, {"verb": "danken für", "case": "Akkusativ", "prep": "für", "da_wo": "dafür / wofür", "translation": "to thank for", "example_de": "Ich danke dir herzlich <strong>für deine schnelle Hilfe</strong>.", "example_en": "I thank you warmly for your quick help.", "from_sheet": false}, {"verb": "denken an", "case": "Akkusativ", "prep": "an", "da_wo": "daran / woran", "translation": "to think of / remember to", "example_de": "Denk bitte <strong>an deinen Reisepass</strong>!", "example_en": "Please remember your passport!", "from_sheet": false}, {"verb": "diskutieren über", "case": "Akkusativ", "prep": "über", "da_wo": "darüber / worüber", "translation": "to discuss (a topic)", "example_de": "Wir diskutieren im Unterricht <strong>über soziale Medien</strong>.", "example_en": "We are discussing social media in class.", "from_sheet": false}, {"verb": "einladen zu", "case": "Dativ", "prep": "zu", "da_wo": "dazu / wozu", "translation": "to invite to", "example_de": "Anna hat mich <strong>zu ihrer Geburtstagsparty</strong> eingeladen.", "example_en": "Anna invited me to her birthday party.", "from_sheet": false}, {"verb": "einverstanden sein mit", "case": "Dativ", "prep": "mit", "da_wo": "damit / womit", "translation": "to agree with, to be okay with", "example_de": "Was meinst du? Bist du <strong>damit</strong> einverstanden?", "example_en": "What do you think? Do you agree with that?", "from_sheet": true}, {"verb": "sich entscheiden für", "case": "Akkusativ", "prep": "für", "da_wo": "dafür / wofür", "translation": "to decide on / choose", "example_de": "Entscheidet euch <strong>für ein Kleidungsstück</strong>, das länger hält.", "example_en": "Choose a piece of clothing that lasts longer.", "from_sheet": true}, {"verb": "sich entschuldigen bei", "case": "Dativ", "prep": "bei", "da_wo": "— (people: bei wem)", "translation": "to apologize to (someone)", "example_de": "Er hat sich sofort <strong>bei seinem Kollegen</strong> entschuldigt.", "example_en": "He apologized to his colleague immediately.", "from_sheet": false}, {"verb": "sich entschuldigen für", "case": "Akkusativ", "prep": "für", "da_wo": "dafür / wofür", "translation": "to apologize for (something)", "example_de": "Ich entschuldige mich <strong>für die Verspätung</strong>.", "example_en": "I apologize for the delay.", "from_sheet": false}, {"verb": "sich erinnern an", "case": "Akkusativ", "prep": "an", "da_wo": "daran / woran", "translation": "to remember", "example_de": "Kannst du dich noch <strong>an unseren ersten Urlaub</strong> erinnern?", "example_en": "Can you still remember our first vacation?", "from_sheet": false}, {"verb": "erzählen von", "case": "Dativ", "prep": "von", "da_wo": "davon / wovon", "translation": "to tell about", "example_de": "Mein Großvater erzählt gern <strong>von seiner Kindheit</strong>.", "example_en": "My grandfather likes to tell stories about his childhood.", "from_sheet": false}, {"verb": "fragen nach", "case": "Dativ", "prep": "nach", "da_wo": "danach / wonach", "translation": "to ask about / ask for", "example_de": "Die Touristin fragt <strong>nach dem Weg</strong> zum Bahnhof.", "example_en": "The tourist asks for the way to the train station.", "from_sheet": false}, {"verb": "sich freuen auf", "case": "Akkusativ", "prep": "auf", "da_wo": "darauf / worauf", "translation": "to look forward to (future event)", "example_de": "Er freut sich <strong>auf das Wochenende</strong>.", "example_en": "He is looking forward to the weekend.", "from_sheet": true}, {"verb": "sich freuen über", "case": "Akkusativ", "prep": "über", "da_wo": "darüber / worüber", "translation": "to be happy about (present/past event)", "example_de": "Wir freuen uns <strong>über Geldspenden</strong>. / Viele Verbraucher freuen sich <strong>über diese Angebote</strong>.", "example_en": "We are happy about monetary donations. / Many consumers are happy about these offers.", "from_sheet": true}, {"verb": "gehen um", "case": "Akkusativ", "prep": "um", "da_wo": "darum / worum", "translation": "to be about (used with 'es')", "example_de": "In diesem Beitrag geht es <strong>um die Angst vor Fake News</strong>.", "example_en": "This post/report is about the fear of fake news.", "from_sheet": true}, {"verb": "gehören zu", "case": "Dativ", "prep": "zu", "da_wo": "dazu / wozu", "translation": "to belong to, to be part of", "example_de": "Sport gehört <strong>zu meinem Alltag</strong>.", "example_en": "Sports are part of my daily routine.", "from_sheet": false}, {"verb": "sich gewöhnen an", "case": "Akkusativ", "prep": "an", "da_wo": "daran / woran", "translation": "to get used to", "example_de": "Viele Menschen haben sich <strong>daran gewöhnt</strong>, das Handy immer dabei zu haben.", "example_en": "Many people have gotten used to always having their phone with them.", "from_sheet": true}, {"verb": "glauben an", "case": "Akkusativ", "prep": "an", "da_wo": "daran / woran", "translation": "to believe in", "example_de": "Ich glaube fest <strong>an den Erfolg</strong> unserer Idee.", "example_en": "I firmly believe in the success of our idea.", "from_sheet": false}, {"verb": "gratulieren zu", "case": "Dativ", "prep": "zu", "da_wo": "dazu / wozu", "translation": "to congratulate on", "example_de": "Wir gratulieren dir herzlich <strong>zum Geburtstag</strong>!", "example_en": "We warmly congratulate you on your birthday!", "from_sheet": false}, {"verb": "halten von", "case": "Dativ", "prep": "von", "da_wo": "davon / wovon", "translation": "to think of / have an opinion of", "example_de": "Was hältst du <strong>davon</strong>, wenn wir die Party bei uns in der WG machen?", "example_en": "What do you think of having the party at our shared flat?", "from_sheet": true}, {"verb": "helfen bei", "case": "Dativ", "prep": "bei", "da_wo": "dabei / wobei", "translation": "to help with", "example_de": "Ihr könnt uns auch <strong>beim Reparieren</strong> helfen.", "example_en": "You can also help us with repairing.", "from_sheet": true}, {"verb": "sich informieren über", "case": "Akkusativ", "prep": "über", "da_wo": "darüber / worüber", "translation": "to inform oneself about, to find out about", "example_de": "<strong>Worüber</strong> informieren Sie sich, wenn Sie fernsehen?", "example_en": "What do you inform yourself about when you watch TV?", "from_sheet": true}, {"verb": "sich interessieren für", "case": "Akkusativ", "prep": "für", "da_wo": "dafür / wofür", "translation": "to be interested in", "example_de": "Du interessierst dich <strong>für Musik</strong>.", "example_en": "You are interested in music.", "from_sheet": true}, {"verb": "kämpfen gegen", "case": "Akkusativ", "prep": "gegen", "da_wo": "dagegen / wogegen", "translation": "to fight against", "example_de": "Die Organisation kämpft <strong>gegen den Klimawandel</strong>.", "example_en": "The organization is fighting against climate change.", "from_sheet": false}, {"verb": "sich konzentrieren auf", "case": "Akkusativ", "prep": "auf", "da_wo": "darauf / worauf", "translation": "to concentrate on", "example_de": "Bitte sei leise, ich muss mich <strong>auf meine Arbeit</strong> konzentrieren.", "example_en": "Please be quiet, I need to concentrate on my work.", "from_sheet": false}, {"verb": "sich kümmern um", "case": "Akkusativ", "prep": "um", "da_wo": "darum / worum", "translation": "to take care of", "example_de": "Wer kümmert sich <strong>um die Einladungen</strong>?", "example_en": "Who will take care of the invitations?", "from_sheet": true}, {"verb": "lachen über", "case": "Akkusativ", "prep": "über", "da_wo": "darüber / worüber", "translation": "to laugh about / at", "example_de": "Alle haben laut <strong>über seinen Witz</strong> gelacht.", "example_en": "Everyone laughed loudly at his joke.", "from_sheet": false}, {"verb": "leiden an", "case": "Dativ", "prep": "an", "da_wo": "daran / woran", "translation": "to suffer from (an illness)", "example_de": "Im Frühling leiden viele Menschen <strong>an einer Allergie</strong>.", "example_en": "In spring, many people suffer from an allergy.", "from_sheet": false}, {"verb": "nachdenken über", "case": "Akkusativ", "prep": "über", "da_wo": "darüber / worüber", "translation": "to think about, to reflect on", "example_de": "Daher sollte man immer <strong>darüber nachdenken</strong>, wie man das Handy verwendet.", "example_en": "Therefore, one should always think about how one uses their phone.", "from_sheet": true}, {"verb": "nutzen für", "case": "Akkusativ", "prep": "für", "da_wo": "dafür / wofür", "translation": "to use for", "example_de": "<strong>Wofür</strong> nutzen Sie soziale Medien?", "example_en": "What do you use social media for?", "from_sheet": true}, {"verb": "passen zu", "case": "Dativ", "prep": "zu", "da_wo": "dazu / wozu", "translation": "to match / go well with", "example_de": "Diese Schuhe passen perfekt <strong>zu deinem Kleid</strong>.", "example_en": "These shoes match your dress perfectly.", "from_sheet": false}, {"verb": "reagieren auf", "case": "Akkusativ", "prep": "auf", "da_wo": "darauf / worauf", "translation": "to react to", "example_de": "Wie hat dein Chef <strong>auf die Nachricht</strong> reagiert?", "example_en": "How did your boss react to the news?", "from_sheet": false}, {"verb": "rechnen mit", "case": "Dativ", "prep": "mit", "da_wo": "damit / womit", "translation": "to expect / count on", "example_de": "Morgen müssen wir <strong>mit starkem Regen</strong> rechnen.", "example_en": "Tomorrow we have to expect heavy rain.", "from_sheet": false}, {"verb": "retten vor", "case": "Dativ", "prep": "vor", "da_wo": "davor / wovor", "translation": "to save / rescue from", "example_de": "Die Nutzer der App retten Lebensmittel <strong>vor der Mülltonne</strong>.", "example_en": "The users of the app rescue food from the trash bin.", "from_sheet": true}, {"verb": "riechen nach", "case": "Dativ", "prep": "nach", "da_wo": "danach / wonach", "translation": "to smell like", "example_de": "In der Küche riecht es wunderbar <strong>nach frischem Kaffee</strong>.", "example_en": "It smells wonderfully like fresh coffee in the kitchen.", "from_sheet": false}, {"verb": "schützen vor", "case": "Dativ", "prep": "vor", "da_wo": "davor / wovor", "translation": "to protect from", "example_de": "Sonnencreme schützt die Haut <strong>vor der Sonne</strong>.", "example_en": "Sunscreen protects the skin from the sun.", "from_sheet": false}, {"verb": "sorgen für", "case": "Akkusativ", "prep": "für", "da_wo": "dafür / wofür", "translation": "to care for / provide for / ensure", "example_de": "Gute Musik sorgt <strong>für eine tolle Stimmung</strong>.", "example_en": "Good music ensures a great atmosphere.", "from_sheet": false}, {"verb": "sprechen mit", "case": "Dativ", "prep": "mit", "da_wo": "— (people: mit wem)", "translation": "to speak / talk with (someone)", "example_de": "Ich muss dringend <strong>mit dem Arzt</strong> sprechen.", "example_en": "I urgently need to speak with the doctor.", "from_sheet": false}, {"verb": "sprechen über", "case": "Akkusativ", "prep": "über", "da_wo": "darüber / worüber", "translation": "to speak / talk about (something)", "example_de": "Heute sprechen wir <strong>über das Thema Medien und Mediennutzung</strong>.", "example_en": "Today we are talking about the topic of media and media usage.", "from_sheet": true}, {"verb": "suchen nach", "case": "Dativ", "prep": "nach", "da_wo": "danach / wonach", "translation": "to search / look for", "example_de": "Er sucht schon seit Monaten <strong>nach einer Wohnung</strong>.", "example_en": "He has been looking for an apartment for months.", "from_sheet": false}, {"verb": "teilnehmen an", "case": "Dativ", "prep": "an", "da_wo": "daran / woran", "translation": "to participate in, to take part in", "example_de": "Nimmst du nächste Woche <strong>an dem Workshop</strong> teil?", "example_en": "Are you participating in the workshop next week?", "from_sheet": false}, {"verb": "telefonieren mit", "case": "Dativ", "prep": "mit", "da_wo": "— (people: mit wem)", "translation": "to be on the phone with", "example_de": "Sonntags telefoniere ich immer <strong>mit meinen Eltern</strong>.", "example_en": "On Sundays I always talk on the phone with my parents.", "from_sheet": false}, {"verb": "träumen von", "case": "Dativ", "prep": "von", "da_wo": "davon / wovon", "translation": "to dream of / about", "example_de": "Viele Menschen träumen <strong>von einer Weltreise</strong>.", "example_en": "Many people dream of a trip around the world.", "from_sheet": false}, {"verb": "sich verabschieden von", "case": "Dativ", "prep": "von", "da_wo": "davon / wovon (people: von wem)", "translation": "to say goodbye to", "example_de": "Vor der Abreise verabschiedete sie sich <strong>von allen Freunden</strong>.", "example_en": "Before leaving, she said goodbye to all her friends.", "from_sheet": false}, {"verb": "vergleichen mit", "case": "Dativ", "prep": "mit", "da_wo": "damit / womit", "translation": "to compare with", "example_de": "Man sollte die Preise vor dem Kauf <strong>mit anderen Angeboten</strong> vergleichen.", "example_en": "One should compare the prices with other offers before buying.", "from_sheet": false}, {"verb": "sich verlassen auf", "case": "Akkusativ", "prep": "auf", "da_wo": "darauf / worauf", "translation": "to rely on", "example_de": "Du kannst dich immer <strong>auf meine Unterstützung</strong> verlassen.", "example_en": "You can always rely on my support.", "from_sheet": false}, {"verb": "sich verlieben in", "case": "Akkusativ", "prep": "in", "da_wo": "darin / worin (people: in wen)", "translation": "to fall in love with", "example_de": "Sie hat sich sofort <strong>in die kleine Stadt</strong> verliebt.", "example_en": "She fell in love with the small town immediately.", "from_sheet": false}, {"verb": "verzichten auf", "case": "Akkusativ", "prep": "auf", "da_wo": "darauf / worauf", "translation": "to do without, to give up", "example_de": "Morgens kann ich nicht <strong>auf meinen Kaffee</strong> verzichten.", "example_en": "In the morning I cannot do without my coffee.", "from_sheet": false}, {"verb": "sich vorbereiten auf", "case": "Akkusativ", "prep": "auf", "da_wo": "darauf / worauf", "translation": "to prepare for", "example_de": "Wir bereiten uns intensiv <strong>auf das Vorstellungsgespräch</strong> vor.", "example_en": "We are preparing intensively for the job interview.", "from_sheet": false}, {"verb": "warnen vor", "case": "Dativ", "prep": "vor", "da_wo": "davor / wovor", "translation": "to warn about / against", "example_de": "Der Wetterdienst warnt <strong>vor einem starken Sturm</strong>.", "example_en": "The weather service is warning about a strong storm.", "from_sheet": false}, {"verb": "warten auf", "case": "Akkusativ", "prep": "auf", "da_wo": "darauf / worauf", "translation": "to wait for", "example_de": "Ich warte schon seit zwanzig Minuten <strong>auf den Bus</strong>.", "example_en": "I have been waiting for the bus for twenty minutes already.", "from_sheet": false}, {"verb": "sich wundern über", "case": "Akkusativ", "prep": "über", "da_wo": "darüber / worüber", "translation": "to be surprised / amazed at", "example_de": "Ich wundere mich <strong>über seine plötzliche Entscheidung</strong>.", "example_en": "I am surprised at his sudden decision.", "from_sheet": false}, {"verb": "zweifeln an", "case": "Dativ", "prep": "an", "da_wo": "daran / woran", "translation": "to doubt", "example_de": "Niemand zweifelt <strong>an seiner Ehrlichkeit</strong>.", "example_en": "Nobody doubts his honesty.", "from_sheet": false}];
     const tbody = document.getElementById("verbTableBody");
     const emptyState = document.getElementById("emptyState");
     const searchInput = document.getElementById("searchInput");
@@ -1273,7 +1722,7 @@
       emptyState.style.display = "none";
       tbody.innerHTML = filtered.map(item => {
         const caseClass = item.case === "Akkusativ" ? "case-akk" : "case-dat";
-        const sheetTag = item.from_sheet ? '<br><span class="sheet-badge">From your lesson</span>' : '';
+        const sheetTag = item.from_sheet ? '<br><span class="sheet-badge">From your lessons</span>' : '';
         return `
           <tr>
             <td class="verb-cell">${item.verb}${sheetTag}</td>
